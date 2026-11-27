@@ -35,6 +35,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sarahprod-site.vercel.app"
+        }
+      ],
+      "destination": "https://sarahprod.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/docs/gitans-programme.pdf",
       "destination": "/spectacle/gitans",
       "permanent": true
