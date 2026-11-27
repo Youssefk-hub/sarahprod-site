@@ -3,7 +3,8 @@
    Aucun traceur n'est chargé avant l'accord du visiteur. Choix gardé 6 mois. */
 (function () {
   var CONFIG = {
-    ga4: "G-EVM16W30VM",      // identifiant Google Analytics, ex. "G-XXXXXXX"
+    ga4: "G-8DJ7SY39JZ",      // identifiant Google Analytics (propriété suivie par Youssef)
+    ga4Ancien: "G-EVM16W30VM", // ancienne propriété, gardée en parallèle pour ne pas couper son historique
     pixelMeta: "1121838207525708"   // identifiant du pixel Meta
   };
   var CLE = "sp-cookies", DUREE = 182 * 24 * 3600 * 1000;
@@ -17,6 +18,7 @@
       var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.ga4; document.head.appendChild(s);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
       gtag("js", new Date()); gtag("config", CONFIG.ga4);
+      if (CONFIG.ga4Ancien) gtag("config", CONFIG.ga4Ancien);
     }
     if (CONFIG.pixelMeta) {
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
