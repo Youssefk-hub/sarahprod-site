@@ -5,10 +5,11 @@
   var CONFIG = {
     ga4: "G-8DJ7SY39JZ",      // identifiant Google Analytics (propriété suivie par Youssef)
     ga4Ancien: "G-EVM16W30VM", // ancienne propriété, gardée en parallèle pour ne pas couper son historique
-    pixelMeta: "1121838207525708"   // identifiant du pixel Meta
+    pixelMeta: "1121838207525708",  // identifiant du pixel Meta
+    gtm: "GTM-WSRC2LNP"             // conteneur Google Tag Manager (chargé seulement après accord)
   };
   var CLE = "sp-cookies", DUREE = 182 * 24 * 3600 * 1000;
-  var actif = !!(CONFIG.ga4 || CONFIG.pixelMeta);
+  var actif = !!(CONFIG.ga4 || CONFIG.pixelMeta || CONFIG.gtm);
 
   function lire() { try { var c = JSON.parse(localStorage.getItem(CLE) || "null"); return c && Date.now() - c.t < DUREE ? c : null; } catch (e) { return null; } }
   function ecrire(ok) { try { localStorage.setItem(CLE, JSON.stringify({ ok: ok, t: Date.now() })); } catch (e) {} }
@@ -19,6 +20,11 @@
       window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
       gtag("js", new Date()); gtag("config", CONFIG.ga4);
       if (CONFIG.ga4Ancien) gtag("config", CONFIG.ga4Ancien);
+    }
+    if (CONFIG.gtm) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + CONFIG.gtm; document.head.appendChild(g);
     }
     if (CONFIG.pixelMeta) {
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
@@ -51,6 +57,7 @@
     var site = a.hostname.replace(/^www\./, "");
     if (window.gtag) gtag("event", "clic_billetterie", { spectacle: spectacle, ville: ville, billetterie: site, transport_type: "beacon" });
     if (window.fbq) fbq("track", "InitiateCheckout", { content_name: spectacle, content_category: ville });
+    if (CONFIG.gtm && window.dataLayer && !interne) dataLayer.push({ event: "clic_billetterie", spectacle: spectacle, ville: ville, billetterie: site });
   }, true);
 
   window.spCookies = { ouvrir: function () { if (actif) bandeau(); else location.href = "/confidentialite#cookies"; } };
