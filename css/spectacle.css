@@ -205,3 +205,6 @@ h2,h3{line-height:1.02}
 .faq summary::after{content:"+";color:var(--etoile);font-size:1.3em;line-height:.8}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 22px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.86);max-width:70ch}
+/* Prix « à partir de » sous les infos du haut de page */
+.hero .prix{margin:22px 0 0;font-size:16px;font-weight:600;color:rgba(255,255,255,.88)}
+.hero .prix b{font-family:var(--f-affiche);font-weight:800;font-size:30px;color:var(--etoile);margin-left:4px;letter-spacing:.5px}

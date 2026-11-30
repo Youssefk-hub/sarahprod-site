@@ -56,13 +56,14 @@ SPECTACLES = {
     seo_title="Flashdance The Musical, tournée 2027 | Sarah Prod",
     seo_desc="Flashdance The Musical : 40e anniversaire du film, 16 artistes et les hits des années 80. 34 dates en France de janvier à avril 2027.",
     accroche="Célébrant son 40e anniversaire, le phénomène du film à succès Flashdance revient sur scène au Casino de Paris puis en tournée dans toutes les villes de France !",
-    infos=[("34", "représentations"), ("JANVIER - AVRIL", "2027"), ("18+", "artistes sur scène")],
+    infos=[("34", "représentations"), ("JANVIER - AVRIL", "2027"), ("16", "artistes sur scène")],
+    prix="35",
     texte=["Une comédie musicale avec une bande son qui comprend les plus grands hits dance des années 80.",
            "Le spectacle Flashdance raconte l'histoire inoubliable d'Alex, ouvrière dans une aciérie de Pittsburgh le jour, et danseuse dans un bar la nuit, rêvant de devenir un jour une star de la danse.",
            "Quand une romance avec son patron à l'usine, menace de compliquer ses ambitions, Alex apprend la signification de l'amour et se sert de son talent afin de réaliser son rêve.",
            "Retrouvez sur scène 16 artistes qui vous feront danser sur les plus grands titres tels que « What a Feeling », « Maniac », « Gloria », « Manhunt », « I Love Rock & Roll », « Cameleon Girls »..."],
     fiche=[("Genre", "Comédie musicale"), ("Tournée", "Janvier à avril 2027"), ("Pays", "France"),
-           ("Sur scène", "16 artistes"), ("Durée", AC), ("Tarifs", AC)],
+           ("Sur scène", "16 artistes"), ("Durée", AC), ("Tarifs", "À partir de 35 € (hors frais de location)")],
     dates=[('29/01/27', 'Évry', "L'Agora", ''),
            ('31/01/27', 'Clermont-Ferrand', 'Zénith', ''),
            ('05/02/27', 'Toulon', 'Zénith', ''),
@@ -112,6 +113,7 @@ SPECTACLES = {
     seo_desc="Dirty Dancing Tribute Concert : les chansons culte du film en live avec band, choristes et danseurs. 10 dates de janvier à avril 2027.",
     accroche="Basé sur les musiques du film Dirty Dancing sorti il y a plus de 38 ans, la tournée 26/27 passera par plus de 30 villes, dans toute la France ainsi qu'en Suisse et en Belgique.",
     infos=[("10", "dates annoncées"), ("JANVIER - AVRIL", "2027"), ("LIVE", "band, choristes et danseurs")],
+    prix="29",
     texte=["L'intrigue se déroule à l'été 1963. Baby Houseman (Jennifer Grey) et sa famille passent des vacances au Kellerman's, une magnifique station balnéaire des Catskills.",
            "Intriguée par le professeur de danse de l'équipe, Johnny Castle (Patrick Swayze), et par le mode de vie très différent des autres, Baby apprend à danser tout en s'amusant et en tombant amoureuse. Un été qu'elle n'oubliera jamais !",
            "À sa sortie en 1987, le film fut un véritable phénomène au box-office international et a donné naissance à une bande originale de deux albums platine et à de nombreux singles, dont \"(I've Had) The Time of My Life\".",
@@ -119,7 +121,7 @@ SPECTACLES = {
            "Pendant le spectacle plusieurs passages permettront une interaction avec le public ou celui-ci sera invité à chanter et danser avec la troupe. Un véritable show sur scène et en salle.",
            "Dirty Dancing Le Tribute Concert, une soirée exceptionnelle à ne pas rater. Un classique pour toutes les générations."],
     fiche=[("Genre", "Concert hommage"), ("Tournée", "Janvier à avril 2027"), ("Pays", "France"),
-           ("Sur scène", "Band, chanteurs, choristes et danseurs en live"), ("Durée", AC), ("Tarifs", AC)],
+           ("Sur scène", "Band, chanteurs, choristes et danseurs en live"), ("Durée", AC), ("Tarifs", "À partir de 29 € (hors frais de location)")],
     dates=[('30/01/27', 'Melun', "L'Escale", ''),
            ('06/02/27', 'Sanary-sur-Mer', 'Galli', ''),
            ('20/03/27', 'Péronne', 'Espace Mac Orlan', ''),
@@ -144,10 +146,11 @@ SPECTACLES = {
     seo_desc="Générations Connemara : les chansons de Michel Sardou dans un concert spectaculaire. 37 dates en France et en Suisse, de janvier à avril 2028.",
     accroche="Un hommage grandiose à l'un des plus grands artistes français.",
     infos=[("37", "représentations"), ("JANVIER - AVRIL", "2028")],
+    prix="39",
     texte=["Un hommage grandiose à l'un des plus grands artistes français.",
            "Les chansons emblématiques de Michel Sardou reprises avec puissance et émotion dans un concert spectaculaire qui traverse les générations."],
     fiche=[("Genre", "Concert hommage à Michel Sardou"), ("Tournée", "Janvier à avril 2028"), ("Pays", "France, Suisse"),
-           ("Durée", AC), ("Distribution", AC), ("Tarifs", AC)],
+           ("Durée", AC), ("Distribution", AC), ("Tarifs", "À partir de 39 € (hors frais de location)")],
     dates=[('13/01/28', 'Évry', "L'Agora · avant-première", ''),
            ('14/01/28', 'Saint-Quentin', 'Le Splendid', ''),
            ('15/01/28', 'Lille', 'Théâtre Sébastopol', ''),
@@ -485,7 +488,8 @@ def faq(slug, s):
         if noms:
             qr.append((f"Comment acheter des billets pour {t} ?",
                        f"Dans la liste des dates, cliquez sur « Acheter un billet » à côté de votre ville : le bouton ouvre directement "
-                       f"la billetterie officielle de la représentation ({_liste_fr(noms)})."))
+                       f"la billetterie officielle de la représentation ({_liste_fr(noms)})."
+                       + (f" Les places sont à partir de {s['prix']}\u00a0€, hors frais de location." if s.get("prix") else "")))
     else:
         qr.append((f"Quand passe {t} près de chez moi ?", f"Les prochaines dates de {t} seront annoncées sur cette page et sur sarahprod.com dès leur ouverture."))
     scene = dict(s["fiche"]).get("Sur scène")
@@ -529,6 +533,7 @@ def page(slug, s, existants):
                   '    <p class="vide" id="vide" hidden>Pas de date dans cette ville pour l\'instant.</p>\n')
     n = len(s["dates"])
     plus_btn = (f'    <button class="voir-plus" id="voir-plus" type="button" data-n="{n - 10}">Voir les {n - 10} autres dates</button>\n') if n > 10 else ""
+    prix_html = (f'        <p class="prix">Places à partir de <b>{E(s["prix"])}\u00a0€</b></p>\n') if s.get("prix") and not s.get("bientot") else ""
     infos = "".join((f'<span><b>{E(a)}</b><i class="an">{E(b)}</i></span>' if _re.fullmatch(r"\d{4}", b) else f'<span><b>{E(a)}</b>{E(b)}</span>') for a, b in s["infos"])
     texte = "".join(f"<p>{E(p)}</p>" for p in s["texte"])
     fiche = "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in s["fiche"] if b != AC)
@@ -642,7 +647,7 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
         <h1>{E(s["t1"])}<span>{E(s["t2"])}</span></h1>
         <p class="accroche">{E(s["accroche"])}</p>
         <div class="infos">{infos}</div>
-        <div class="actions">
+{prix_html}        <div class="actions">
 {hero_btns}
         </div>
       </div>
@@ -778,7 +783,7 @@ for _, d in _toutes:
     _lignes.append(f'<a class="d" href="{E(href)}"{cible} data-s="{d["s"]}" data-ville="{E(d["ville"])}"><div class="jour">{d["j"]} <em>{E(d["m"])}</em><span>{d["a"]}</span></div>'
                    f'<div class="lieu">{E(d["ville"])}<small>{E(d["salle"])}</small></div><div class="titre-sp">{E(t1)}<small>{E(t2)}</small></div><span class="resa">Acheter un billet</span></a>')
 _aff = "".join(f'<figure class="aff" style="margin-block:0"><span class="punaise"></span><a href="/spectacle/{sl}"><img src="/images/affiches/{sl}.jpg" alt="Affiche {E(t)}" loading="lazy">'
-               f'<figcaption><b>{E(_t[sl][0])}</b><i>{E(_t[sl][1])}</i><small>Voir le spectacle</small></figcaption></a></figure>' for sl, t, *_ in TOUS)
+               f'<figcaption><b>{E(_t[sl][0])}</b><i>{E(_t[sl][1])}</i><small>{("Dès " + SPECTACLES[sl]["prix"] + "\u00a0€ · ") if SPECTACLES.get(sl, {}).get("prix") else ""}Voir le spectacle</small></figcaption></a></figure>' for sl, t, *_ in TOUS)
 _html = _re.sub(r'<div class="liste" id="liste">.*?</div><!--/liste-->|<div class="liste" id="liste"></div>', lambda m: '<div class="liste" id="liste">' + "".join(_lignes) + '</div><!--/liste-->', _html, count=1, flags=_re.S)
 _html = _re.sub(r'<div class="affiches" id="affiches">.*?</div><!--/affiches-->|<div class="affiches" id="affiches"></div>', lambda m: '<div class="affiches" id="affiches">' + _aff + '</div><!--/affiches-->', _html, count=1, flags=_re.S)
 open(_ip, "w", encoding="utf-8").write(_html)
