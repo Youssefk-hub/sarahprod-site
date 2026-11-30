@@ -357,6 +357,82 @@ LIENS = {
  ("grease","Mons"):"https://www.ticketmaster.be/event/grease-is-the-word-billets/611530393?language=fr-be",
  ("grease","Saint-Quentin"):"https://www.fnacspectacles.com/event/grease-is-the-word-le-splendid-st-quentin-20180705/",
  ("grease","Compiègne"):"https://nuitsdartistes.trium.fr/fr/t/-/event/61019",
+ # Flashdance : page Ticketmaster de chaque date (relevé du 30/11/2026)
+ ("flashdance","Évry"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/657565",
+ ("flashdance","Clermont-Ferrand"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643705",
+ ("flashdance","Toulon"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643064",
+ ("flashdance","Montpellier"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642824",
+ ("flashdance","Toulouse"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642967",
+ ("flashdance","Montélimar"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642897",
+ ("flashdance","Mâcon"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643741",
+ ("flashdance","Bordeaux"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642109",
+ ("flashdance","Lille"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643696",
+ ("flashdance","Beauvais"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643672",
+ ("flashdance","Saint-Omer"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643692",
+ ("flashdance","Compiègne"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643685",
+ ("flashdance","Rennes"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643701",
+ ("flashdance","Nantes"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643381",
+ ("flashdance","Orléans"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642146",
+ ("flashdance","Paris"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642989",
+ ("flashdance","Strasbourg"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643105",
+ ("flashdance","Dunkerque"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643687",
+ ("flashdance","Amnéville"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643113",
+ ("flashdance","Brest"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643697",
+ ("flashdance","Mouilleron-le-Captif"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643049",
+ ("flashdance","Niort"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642386",
+ ("flashdance","Caen"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642394",
+ ("flashdance","Nice"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643010",
+ ("flashdance","Marseille"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643012",
+ ("flashdance","Grenoble"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643704",
+ ("flashdance","Lyon"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642584",
+ ("flashdance","Saint-Étienne"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642527",
+ ("flashdance","Annecy"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643699",
+ ("flashdance","Roanne"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643755",
+ ("flashdance","Biarritz"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642370",
+ ("flashdance","Le Touquet"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-billet/idmanif/656209",
+ # Dirty Dancing : page E.Leclerc Billetterie de chaque date
+ ("dirty-dancing","Melun"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/655852",
+ ("dirty-dancing","Sanary-sur-Mer"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/664595",
+ ("dirty-dancing","Péronne"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657873",
+ ("dirty-dancing","Compiègne"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657878",
+ ("dirty-dancing","Saint-Grégoire"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/658633",
+ ("dirty-dancing","Châteauneuf-sur-Isère"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/663024",
+ ("dirty-dancing","Beauvais"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/656539",
+ ("dirty-dancing","Arras"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657146",
+ ("dirty-dancing","Lille"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657143",
+ # Générations Connemara : page France Billet de chaque date (Toulouse : une page par séance)
+ ("sardou","Évry"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-les-arenes-de-grand-paris-sud-21989733/",
+ ("sardou","Saint-Quentin"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-splendid-st-quentin-21924885/",
+ ("sardou","Lille"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-theatre-sebastopol-21944787/",
+ ("sardou","Troyes"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-cube-troyes-22462584/",
+ ("sardou","Amiens"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-amiens-metropole-22275505/",
+ ("sardou","Mouilleron-le-Captif"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-vendespace-mouilleron-le-captif-22149286/",
+ ("sardou","Niort"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-lacclameur-niort-22149287/",
+ ("sardou","Tours"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-palais-des-congres-de-tours-22188368/",
+ ("sardou","Poitiers"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-palais-des-congres-du-futuroscope-chasseneuil-du-poitou-22239473/",
+ ("sardou","Rennes"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-liberte-rennes-22302370/",
+ ("sardou","Saint-Brieuc"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-parc-des-expositions-brezillet-st-brieuc-22230409/",
+ ("sardou","Orléans"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-orleans-22130131/",
+ ("sardou","Le Mans"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-forum-parc-des-expos-le-mans-22202780/",
+ ("sardou","Le Havre"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-carre-des-docks-le-havre-normandie-le-havre-22202781/",
+ ("sardou","Pau"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-zenith-pau-22351865/",
+ ("sardou","Bordeaux"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-theatre-femina-22169233/",
+ ("sardou","Roanne"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-scarabee-roanne-riorges-21972209/",
+ ("sardou","Annecy"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-arcadium-annecy-22061124/",
+ ("sardou","Grenoble"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-lauditorium-alpexpo-grenoble-22061125/",
+ ("sardou","Montélimar"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-palais-des-congres-de-montelimar-charles-aznavour-22163051/",
+ ("sardou","Lyon"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-lamphitheatre-3000-21972228/",
+ ("sardou","Nice"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-palais-nikaia-nice-22122576/",
+ ("sardou","Toulon"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-toulon-22122674/",
+ ("sardou","Marseille"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-dome-22122673/",
+ ("sardou","Nantes"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-nantes-metropole-22149306/",
+ ("sardou","Caen"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-caen-normandie-22202782/",
+ ("sardou","Rouen"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-rouen-22202783/",
+ ("sardou","Beauvais"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-elispace-beauvais-21924886/",
+ ("sardou","Perpignan"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-auditorium-charles-trenet-22256338/",
+ ("sardou","Biarritz"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-gare-du-midi-biarritz-22157006/",
+ ("sardou","Toulouse","Casino Barrière · séance 1"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-casino-barriere-toulouse-22107933/",
+ ("sardou","Toulouse","Casino Barrière · séance 2"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-casino-barriere-toulouse-22107934/",
 }
 # Lien par spectacle repris de l'ancien site sarahprod.com (bouton « Acheter un billet »), utilisé quand une date n'a pas de lien Weezevent propre.
 BILLETTERIE = {
@@ -366,8 +442,8 @@ BILLETTERIE = {
  "sardou": "https://www.francebillet.com/en/artist/generations-connemara-tribute-sardou/?inApp=true",
  "jungle-book": "https://www.ticketmaster.fr/fr/resultat?ipSearch=livre%20de%20la%20jungle",
 }
-def lien_de(slug, ville):
-    return LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
+def lien_de(slug, ville, salle=None):
+    return LIENS.get((slug, ville, salle)) or LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
 MOIS_NUM = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}
 CSV_INFO = {}
 try:
@@ -396,7 +472,7 @@ def json_ld(slug, s):
              "organizer": {"@type": "Organization", "name": "Sarah Prod", "url": "https://sarahprod.com/"},
              "url": f"https://sarahprod.com/spectacle/{slug}"}
         if s.get("fond"): e["image"] = [f"https://sarahprod.com/images/{slug}/{s['fond']}"]
-        lien = lien_de(slug, ville)
+        lien = lien_de(slug, ville, salle)
         if lien: e["offers"] = {"@type": "Offer", "url": lien, "availability": "https://schema.org/InStock",
                                 "priceCurrency": "CHF" if pays_ == "Suisse" else "EUR"}
         evts.append(e)
@@ -518,7 +594,7 @@ def page(slug, s, existants):
             mois_courant = (mnum, a)
             lignes.append(f'      <div class="mois">{MOIS_LONG[mnum]} <span class="an">{a}</span></div>')
         ancre = f"#weezevent-{slug}-{ville.lower().replace(' ', '-').replace('/', '-')}"
-        lien = lien_de(slug, ville)
+        lien = lien_de(slug, ville, salle)
         if lien: ancre = lien
         salle_html = f"<small>{E(salle)}</small>" if salle else ""
         debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}">'
@@ -764,7 +840,7 @@ for _slug, _s in SPECTACLES.items():
     for _d, _v, _salle, _p in _s["dates"]:
         _j, _m, _a = _d.split("/")
         _toutes.append((f"20{_a}{_m}{_j}", {"j": _j, "m": MOIS_LONG[_m], "a": "20" + _a, "ville": _v, "salle": _salle, "s": _slug,
-                                           "l": lien_de(_slug, _v)}))
+                                           "l": lien_de(_slug, _v, _salle)}))
 _toutes.sort(key=lambda x: x[0])
 _js = "const DATES = [\n" + ",\n".join("  " + _json.dumps(x, ensure_ascii=False) for _, x in _toutes) + "\n];"
 _ip = os.path.join(SITE, "index.html"); _html = open(_ip, encoding="utf-8").read()
@@ -824,7 +900,7 @@ for _sl, _t, _cat, *_ in TOUS:
             _h = (_salle.split(" · ")[1] if " · " in _salle else (CSV_INFO.get((_d, _v), {}).get("Heure") or "")).strip()
             if not _re.fullmatch(r"\d{1,2}h\d{2}", _h): _h = ""   # pas d'horaire « à confirmer » visible
             _salle_txt = _salle.split(" · ")[0]
-            _l = lien_de(_sl, _v)
+            _l = lien_de(_sl, _v, _salle)
             _bloc.append(f"- {_jour} {int(_j)} {MOIS_LONG[_m].lower()} 20{_a}" + (f", {_h}" if _h else "") +
                          f" · {_v}" + (f" · {_salle_txt}" if _salle_txt else "") + (f" · billets : {_l}" if _l else ""))
     else:
