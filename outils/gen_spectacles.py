@@ -29,8 +29,8 @@ MOIS_LONG = {"01": "Janvier", "02": "Février", "03": "Mars", "04": "Avril", "05
 SPECTACLES = {
  "grease": dict(
     titre="Grease Is The Word", t1="Grease", t2="Is The Word", cat="Comédie musicale",
-    seo_title="Grease Is The Word, comédie musicale en tournée | Sarah Prod",
-    seo_desc="Grease Is The Word, le spectacle rock'n'roll des années 50 en tournée en novembre 2026 : Liège, Mons, Saint-Quentin, Compiègne. Réservez vos billets.",
+    seo_title="Grease Is The Word : le spectacle Grease en tournée | Sarah Prod",
+    seo_desc="Grease Is The Word, la comédie musicale rock'n'roll des années 50 avec les chansons culte du film. Dates de la tournée en France et en Belgique, billets en ligne.",
     accroche="Replongez dans l'univers électrisant des années 50 ! Rock'n'roll, romance et rébellion se mêlent dans ce spectacle culte qui fait vibrer toutes les générations.",
     infos=[("4", "dates"), ("NOVEMBRE", "2026"), ("2", "pays : France et Belgique")],
     texte=["Replongez dans l'univers électrisant des années 50 !",
@@ -53,8 +53,8 @@ SPECTACLES = {
  ),
  "flashdance": dict(
     titre="Flashdance The Musical", t1="Flashdance", t2="The Musical", cat="Comédie musicale",
-    seo_title="Flashdance The Musical, tournée 2027 | Sarah Prod",
-    seo_desc="Flashdance The Musical : 40e anniversaire du film, 16 artistes et les hits des années 80. 34 dates en France de janvier à avril 2027.",
+    seo_title="Flashdance The Musical 2027 : spectacle, dates et billets",
+    seo_desc="La comédie musicale Flashdance fête les 40 ans du film : 16 artistes, 34 dates de janvier à avril 2027, de la Salle Pleyel à Lyon, Marseille et Bordeaux. Billets dès 35 €.",
     accroche="Célébrant son 40e anniversaire, le phénomène du film à succès Flashdance revient sur scène au Casino de Paris puis en tournée dans toutes les villes de France !",
     infos=[("34", "représentations"), ("JANVIER - AVRIL", "2027"), ("16", "artistes sur scène")],
     prix="35",
@@ -109,8 +109,8 @@ SPECTACLES = {
  ),
  "dirty-dancing": dict(
     titre="Dirty Dancing Tribute Concert", t1="Dirty Dancing", t2="Tribute Concert", cat="Concert hommage",
-    seo_title="Dirty Dancing Tribute Concert, tournée 2027 | Sarah Prod",
-    seo_desc="Dirty Dancing Tribute Concert : les chansons culte du film en live avec band, choristes et danseurs. 10 dates de janvier à avril 2027.",
+    seo_title="Spectacle Dirty Dancing 2027 : Tribute Concert, dates et billets",
+    seo_desc="Dirty Dancing Tribute Concert : les chansons culte du film en live avec band, choristes et danseurs. 10 dates de janvier à avril 2027, de Melun à Lille. Billets dès 29 €.",
     accroche="Basé sur les musiques du film Dirty Dancing sorti il y a plus de 38 ans, la tournée 26/27 passera par plus de 30 villes, dans toute la France ainsi qu'en Suisse et en Belgique.",
     infos=[("10", "dates annoncées"), ("JANVIER - AVRIL", "2027"), ("LIVE", "band, choristes et danseurs")],
     prix="29",
@@ -142,8 +142,8 @@ SPECTACLES = {
  ),
  "sardou": dict(
     titre="Générations Connemara", t1="Générations", t2="Connemara", cat="Concert hommage",
-    seo_title="Générations Connemara, hommage à Sardou | Sarah Prod",
-    seo_desc="Générations Connemara : les chansons de Michel Sardou dans un concert spectaculaire. 37 dates en France et en Suisse, de janvier à avril 2028.",
+    seo_title="Générations Connemara : hommage à Sardou, tournée 2028",
+    seo_desc="Générations Connemara, le concert hommage à Michel Sardou : 37 dates en France et en Suisse de janvier à avril 2028 (Lyon, Marseille, Genève, Lille…). Billets dès 39 €.",
     accroche="Un hommage grandiose à l'un des plus grands artistes français.",
     infos=[("37", "représentations"), ("JANVIER - AVRIL", "2028")],
     prix="39",
