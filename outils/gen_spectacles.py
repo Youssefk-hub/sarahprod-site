@@ -207,7 +207,7 @@ SPECTACLES = {
            ("Durée", AC), ("Âge conseillé", "Enfants de 6 à 12 ans, tout public"), ("Tarifs", AC)],
     dates=[],
     periode=("2026-12-19", "2027-02-21", "18 rue du Faubourg du Temple", "75011"),
-    salle_unique=("Apollo Théâtre", "Paris", "https://indiv.themisweb.fr/0512/fEventChoiceIsMade.aspx?idstructure=0512&idevent=622&ProfilALibe=PROMOLIVRE&ProfilAPass=NOPASSW"),
+    salle_unique=("Apollo Théâtre", "Paris", "https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893"),
     fond="photo-01.jpg", fond_pos="30% 40%", h1_size="clamp(48px,6.4vw,98px)",
     video="/videos/jungle-book-teaser.mp4", poster="photo-03.jpg",
     grandes=[(1, "Mowgli et Baloo"), (3, "Le roi Louie et ses singes"), (8, "Mowgli et Bagheera"), (2, "La meute des loups recueille Mowgli"),
