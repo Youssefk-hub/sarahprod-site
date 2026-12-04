@@ -842,9 +842,12 @@ for _slug, _s in SPECTACLES.items():
         _toutes.append((f"20{_a}{_m}{_j}", {"j": _j, "m": MOIS_LONG[_m], "a": "20" + _a, "ville": _v, "salle": _salle, "s": _slug,
                                            "l": lien_de(_slug, _v, _salle)}))
 _toutes.sort(key=lambda x: x[0])
-_js = "const DATES = [\n" + ",\n".join("  " + _json.dumps(x, ensure_ascii=False) for _, x in _toutes) + "\n];"
+_js = ("const DATES_BRUTES = [\n" + ",\n".join("  " + _json.dumps(x, ensure_ascii=False) for _, x in _toutes) + "\n];"
+       "\n/* seules les dates à venir s'affichent : une date passée disparaît d'elle-même le lendemain */"
+       "\nconst DATES = (()=>{const M={janvier:0,'février':1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,septembre:8,octobre:9,novembre:10,'décembre':11};"
+       "const a=new Date();a.setHours(0,0,0,0);return DATES_BRUTES.filter(d=>new Date(+d.a,M[d.m.toLowerCase()],+d.j)>=a);})();")
 _ip = os.path.join(SITE, "index.html"); _html = open(_ip, encoding="utf-8").read()
-_html = _re.sub(r"const DATES = \[.*?\n\];", lambda m: _js, _html, count=1, flags=_re.S)
+_html = _re.sub(r"const DATES(?:_BRUTES)? = \[.*?\n\];(?:\n/\* seules les dates[^\n]*\nconst DATES = [^\n]*)?", lambda m: _js, _html, count=1, flags=_re.S)
 open(_ip, "w", encoding="utf-8").write(_html)
 print("accueil :", len(_toutes), "dates")
 
@@ -852,7 +855,9 @@ print("accueil :", len(_toutes), "dates")
 _html = open(_ip, encoding="utf-8").read()
 _t = {sl: (SPECTACLES[sl]["t1"], SPECTACLES[sl]["t2"]) if sl in SPECTACLES else (t, "") for sl, t, *_ in TOUS}
 _lignes = []
-for _, d in _toutes:
+_auj_iso = _dt.date.today().strftime("%Y%m%d")
+_toutes_av = [x for x in _toutes if x[0] >= _auj_iso]
+for _, d in _toutes_av:
     t1, t2 = _t[d["s"]]
     href = d["l"] or f'/spectacle/{d["s"]}#dates'
     cible = ' target="_blank" rel="noopener"' if d["l"] else ''
@@ -862,8 +867,9 @@ _aff = "".join(f'<figure class="aff" style="margin-block:0"><span class="punaise
                f'<figcaption><b>{E(_t[sl][0])}</b><i>{E(_t[sl][1])}</i><small>{("Dès " + SPECTACLES[sl]["prix"] + "\u00a0€ · ") if SPECTACLES.get(sl, {}).get("prix") else ""}Voir le spectacle</small></figcaption></a></figure>' for sl, t, *_ in TOUS)
 _html = _re.sub(r'<div class="liste" id="liste">.*?</div><!--/liste-->|<div class="liste" id="liste"></div>', lambda m: '<div class="liste" id="liste">' + "".join(_lignes) + '</div><!--/liste-->', _html, count=1, flags=_re.S)
 _html = _re.sub(r'<div class="affiches" id="affiches">.*?</div><!--/affiches-->|<div class="affiches" id="affiches"></div>', lambda m: '<div class="affiches" id="affiches">' + _aff + '</div><!--/affiches-->', _html, count=1, flags=_re.S)
+_html = _re.sub(r"11 spectacles, \d+ dates", f"11 spectacles, {len(_toutes_av)} dates", _html)
 open(_ip, "w", encoding="utf-8").write(_html)
-print("accueil statique :", len(_lignes), "dates,", len(TOUS), "affiches")
+print("accueil statique :", len(_lignes), "dates à venir,", len(TOUS), "affiches")
 
 # --- llms.txt et llms-full.txt : résumé du site pour les assistants IA (ChatGPT, Claude, Perplexity, Gemini, Copilot) ---
 _auj = _dt.date.today()
