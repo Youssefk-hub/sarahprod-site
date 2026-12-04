@@ -70,7 +70,9 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
       <p>Tous les jours du 19 décembre 2026 au 21 février 2027 à l&#x27;Apollo Théâtre, à Paris. Les dates de la tournée suivront : laissez votre email pour être prévenu.</p>
     </div>
     <div class="liste">
-      <a class="d" href="https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893" target="_blank" rel="noopener"><div class="jour">19 DÉC.<span>AU 21 FÉVRIER</span></div><div class="lieu">Apollo Théâtre<small>18 rue du Faubourg du Temple, Paris 11e</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>
+      <a class="d a-plan" href="https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893" target="_blank" rel="noopener"><div class="jour">19 DÉC.<span>AU 21 FÉVRIER</span></div><div class="lieu">Apollo Théâtre<small>18 rue du Faubourg du Temple, Paris 11e</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>
+      <div class="plan" data-q="Apollo Théâtre, 18 rue du Faubourg du Temple, 75011 Paris"><button type="button" class="plan-btn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Plan de la salle</button><div class="volet" hidden></div></div>
+      <p class="avis-ext"><b>10/10</b> sur BilletRéduc (33 avis spectateurs au 4 décembre 2026) · <a href="https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893" target="_blank" rel="noopener">Lire les avis</a></p>
       <a class="d" href="/#alertes"><div class="jour">BIENTÔT<span>TOURNÉE</span></div><div class="lieu">Nouvelles villes<small>Dates bientôt annoncées</small></div><div class="pays"></div><span class="acheter">Être prévenu</span></a>
     </div>
   </div>
@@ -96,6 +98,7 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
     <dl class="fiche" style="margin:0"><div><dt>Genre</dt><dd>Spectacle familial</dd></div><div><dt>Lieu</dt><dd>Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e</dd></div><div><dt>Dates</dt><dd>Tous les jours du 19 décembre 2026 au 21 février 2027</dd></div><div><dt>Âge conseillé</dt><dd>Enfants de 6 à 12 ans, tout public</dd></div></dl>
   </div>
 </section>
+
 
 <section class="section g faq" style="padding-top:0">
   <div class="c">
@@ -168,7 +171,8 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
   const rows=[...document.querySelectorAll('#liste .d')],mois=[...document.querySelectorAll('#liste .mois')],btn=document.getElementById('voir-plus');
   let ouvert=!btn;
   const majMois=()=>mois.forEach(m=>{let x=m.nextElementSibling,vis=false;while(x&&!x.classList.contains('mois')){if(!x.hidden)vis=true;x=x.nextElementSibling;}m.hidden=!vis;});
-  const replier=()=>{rows.forEach((d,i)=>{d.hidden=!ouvert&&i>=10;});majMois();if(btn){btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+btn.dataset.n+' autres dates';}};
+  const sync=()=>rows.forEach(d=>{const p=d.nextElementSibling;if(p&&p.classList.contains('plan'))p.hidden=d.hidden;});
+  const replier=()=>{rows.forEach((d,i)=>{d.hidden=!ouvert&&i>=10;});sync();majMois();if(btn){btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+btn.dataset.n+' autres dates';}};
   if(btn){btn.addEventListener('click',()=>{ouvert=!ouvert;replier();if(!ouvert)document.getElementById('dates').scrollIntoView({behavior:'smooth'});});}
   replier();
   const f=document.getElementById('filtre');
@@ -178,9 +182,30 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
       const q=norm(f.value.trim());
       if(!q){document.getElementById('vide').hidden=true;if(btn)btn.hidden=false;replier();return;}
       let n=0;rows.forEach(d=>{const ok=norm(d.dataset.ville).includes(q);d.hidden=!ok;if(ok)n++;});
-      majMois();if(btn)btn.hidden=true;
+      sync();majMois();if(btn)btn.hidden=true;
       document.getElementById('vide').hidden=n>0;
     });
+  }
+  /* plan de la salle : la carte Google n'est chargée qu'au clic, et seulement si le visiteur a accepté les cookies (ou le demande pour cette fois) */
+  const okCookies=()=>{try{const c=JSON.parse(localStorage.getItem('sp-cookies')||'null');return !!(c&&c.ok);}catch(e){return false;}};
+  const carte=(v,q)=>{const f=document.createElement('iframe');f.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed';f.loading='lazy';f.title='Plan : '+q;f.referrerPolicy='no-referrer-when-downgrade';v.querySelector('.zone').replaceChildren(f);};
+  document.querySelectorAll('.plan-btn').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.parentElement,v=p.querySelector('.volet'),q=p.dataset.q,o=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!o));v.hidden=o;if(o||v.dataset.pret)return;v.dataset.pret='1';
+    const gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+    v.innerHTML='<div class="zone"></div><a class="gm" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>';v.querySelector('.gm').href=gm;
+    if(okCookies())carte(v,q);else{v.querySelector('.zone').innerHTML='<div class="sans-ck"><p>La carte est fournie par Google, qui dépose des cookies. Vous les avez refusés ou pas encore choisis.</p><button type="button">Afficher la carte cette fois</button></div>';v.querySelector('.sans-ck button').addEventListener('click',()=>carte(v,q));}
+  }));
+  /* la troupe : une ligne qui défile, la bio s'ouvre en bas */
+  const rang=document.getElementById('rang');
+  if(rang){
+    const fe=document.getElementById('feuille');
+    rang.addEventListener('click',e=>{const a=e.target.closest('.artiste');if(!a)return;document.getElementById('f-role').textContent=a.querySelector('b').textContent;document.getElementById('f-nom').textContent=a.querySelector('span').textContent;document.getElementById('f-bio').replaceChildren(document.getElementById('bio-'+a.dataset.i).content.cloneNode(true));fe.hidden=false;document.getElementById('f-fermer').focus();});
+    const ferme=()=>{fe.hidden=true;};
+    document.getElementById('f-fermer').addEventListener('click',ferme);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')ferme();});
+    document.getElementById('rang-prec').addEventListener('click',()=>rang.scrollBy({left:-rang.clientWidth*.8,behavior:'smooth'}));
+    document.getElementById('rang-suiv').addEventListener('click',()=>rang.scrollBy({left:rang.clientWidth*.8,behavior:'smooth'}));
   }
 })();
 </script>

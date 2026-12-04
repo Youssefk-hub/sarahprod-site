@@ -208,3 +208,43 @@ h2,h3{line-height:1.02}
 /* Prix « à partir de » sous les infos du haut de page */
 .hero .prix{margin:22px 0 0;font-size:16px;font-weight:600;color:rgba(255,255,255,.88)}
 .hero .prix b{font-family:var(--f-affiche);font-weight:800;font-size:30px;color:var(--etoile);margin-left:4px;letter-spacing:.5px}
+
+/* plan de la salle sous chaque date */
+.d.a-plan{border-bottom:0}
+.plan{padding:0 18px 16px 213px;border-bottom:1px solid var(--encre)}
+.plan-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;min-height:40px;font:700 14.5px var(--f-texte);color:var(--violet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.plan-btn svg{width:15px;height:15px;fill:currentColor}
+.plan-btn[aria-expanded=true]{color:var(--encre)}
+.volet{margin-top:8px;max-width:640px}
+.volet .zone iframe{display:block;width:100%;height:240px;border:0}
+.sans-ck{background:#EEEBF7;padding:18px;display:grid;gap:10px;justify-items:start;font-size:15px}
+.sans-ck p{margin:0}
+.sans-ck button{background:var(--encre);color:var(--etoile);border:0;font:800 14.5px var(--f-texte);padding:10px 16px;min-height:42px;cursor:pointer}
+.volet .gm{display:inline-flex;align-items:center;margin-top:8px;background:var(--etoile);color:var(--nuit);font-weight:800;font-size:14.5px;padding:10px 16px;min-height:42px;text-decoration:none}
+.avis-ext{margin:0;padding:14px 18px;border-bottom:1px solid var(--encre);font-size:15.5px}
+.avis-ext b{font:700 22px/1 var(--f-affiche)}
+.avis-ext a{color:var(--violet);font-weight:700}
+@media(max-width:900px){.plan{padding:0 4px 14px}.plan-btn{margin-left:136px}}
+
+/* la troupe */
+.troupe-tete{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.troupe-tete p{margin:0;color:var(--lilas);font-size:15px}
+.rang{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px;scroll-padding-inline:16px}
+.rang::-webkit-scrollbar{display:none}
+.artiste{font-family:inherit;flex:0 0 150px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:var(--blanc);cursor:pointer}
+.artiste img{display:block;width:150px;height:188px;object-fit:cover;background:#1E1846;transition:filter .15s}
+.artiste:hover img,.artiste:focus-visible img{filter:brightness(1.12)}
+.artiste b{display:block;margin-top:8px;font:700 16px/1.1 var(--f-affiche);text-transform:uppercase;color:var(--etoile)}
+.artiste span{display:block;font-weight:700;font-size:14.5px;line-height:1.25}
+.rang-nav{display:flex;gap:8px;margin-top:12px}
+.rang-nav button{width:46px;height:42px;background:none;border:2px solid var(--lilas);color:var(--blanc);font:800 20px/1 var(--f-texte);cursor:pointer}
+.rang-nav button:hover{background:var(--etoile);border-color:var(--etoile);color:var(--nuit)}
+.mes{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--filet-clair);font-size:16px}
+.mes b{color:var(--etoile)}
+.feuille{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--violet);color:var(--blanc);max-height:72vh;overflow:auto;box-shadow:0 -10px 0 rgba(11,7,38,.35)}
+.feuille-in{max-width:760px;margin:0 auto;padding:22px clamp(16px,4vw,32px) 28px}
+.feuille b{display:block;font:700 26px/1 var(--f-affiche);text-transform:uppercase;color:var(--etoile);padding-right:90px}
+.feuille span{display:block;font-weight:800;font-size:17px;margin-top:4px}
+.feuille p{margin:12px 0 0;font-size:16.5px;line-height:1.6}
+#f-fermer{float:right;background:none;border:2px solid var(--blanc);color:var(--blanc);font:800 14px var(--f-texte);padding:8px 12px;min-height:40px;cursor:pointer}
+@media(min-width:901px){.artiste{flex-basis:170px}.artiste img{width:170px;height:212px}}
