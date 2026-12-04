@@ -196,15 +196,17 @@ SPECTACLES = {
  ),
  "jungle-book": dict(
     titre="Le Livre de la Jungle le Musical", t1="Le Livre de la Jungle", t2="le Musical", cat="Spectacle familial",
-    seo_title="Le Livre de la Jungle, Apollo Théâtre Paris | Sarah Prod",
-    seo_desc="Le Livre de la Jungle le Musical : l'aventure de Mowgli dans un spectacle féerique pour toute la famille, à l'Apollo Théâtre Paris et en tournée.",
+    seo_title="Le Livre de la Jungle le Musical, Apollo Théâtre Paris | Sarah Prod",
+    seo_desc="Le Livre de la Jungle le Musical à l'Apollo Théâtre, Paris 11e : tous les jours du 19 décembre 2026 au 21 février 2027. Un spectacle musical pour toute la famille.",
     accroche="L'aventure magique de Mowgli prend vie dans un spectacle féerique pour toute la famille.",
     infos=[("APOLLO", "Théâtre, Paris"), ("+", "en tournée")],
     texte=["L'aventure magique de Mowgli prend vie dans un spectacle féerique pour toute la famille.",
            "Des décors luxuriants, des costumes époustouflants et une mise en scène enchanteresse transportent petits et grands au cœur de la jungle."],
-    fiche=[("Genre", "Spectacle familial"), ("Lieu", "Apollo Théâtre, Paris"), ("Tournée", "Dates à venir"),
-           ("Durée", AC), ("Âge conseillé", AC), ("Tarifs", AC)],
+    fiche=[("Genre", "Spectacle familial"), ("Lieu", "Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e"),
+           ("Dates", "Tous les jours du 19 décembre 2026 au 21 février 2027"),
+           ("Durée", AC), ("Âge conseillé", "Enfants de 6 à 12 ans, tout public"), ("Tarifs", AC)],
     dates=[],
+    periode=("2026-12-19", "2027-02-21", "18 rue du Faubourg du Temple", "75011"),
     salle_unique=("Apollo Théâtre", "Paris", "https://indiv.themisweb.fr/0512/fEventChoiceIsMade.aspx?idstructure=0512&idevent=622&ProfilALibe=PROMOLIVRE&ProfilAPass=NOPASSW"),
     fond="photo-01.jpg", fond_pos="30% 40%", h1_size="clamp(48px,6.4vw,98px)",
     video="/videos/jungle-book-teaser.mp4", poster="photo-03.jpg",
@@ -213,7 +215,7 @@ SPECTACLES = {
              (5, "Les loups en costume"), (7, "La danse des papillons")],
     vignettes=[], credit="",
     final_titre="Une sortie en famille au cœur de la jungle",
-    final_texte="À l'Apollo Théâtre à Paris, puis en tournée. Les dates arrivent bientôt.",
+    final_texte="Tous les jours à l'Apollo Théâtre, à Paris, du 19 décembre 2026 au 21 février 2027.",
  ),
  "cendrillon": dict(
     titre="Cendrillon Le Musical", t1="Cendrillon", t2="Le Musical", cat="Spectacle familial",
@@ -476,6 +478,20 @@ def json_ld(slug, s):
         if lien: e["offers"] = {"@type": "Offer", "url": lien, "availability": "https://schema.org/InStock",
                                 "priceCurrency": "CHF" if pays_ == "Suisse" else "EUR"}
         evts.append(e)
+    su, per = s.get("salle_unique"), s.get("periode")
+    if su and per:
+        e = {"@type": "Event", "name": f"{s['titre']} à l'{su[0]}" if su[0][0] in "AEIOUÉ" else f"{s['titre']} au {su[0]}",
+             "startDate": per[0], "endDate": per[1],
+             "eventStatus": "https://schema.org/EventScheduled",
+             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+             "location": {"@type": "Place", "name": su[0], "address": {"@type": "PostalAddress", "streetAddress": per[2],
+                          "postalCode": per[3], "addressLocality": su[1], "addressCountry": "FR"}},
+             "description": s["seo_desc"],
+             "organizer": {"@type": "Organization", "name": "Sarah Prod", "url": "https://sarahprod.com/"},
+             "url": f"https://sarahprod.com/spectacle/{slug}",
+             "offers": {"@type": "Offer", "url": su[2], "availability": "https://schema.org/InStock", "priceCurrency": "EUR"}}
+        if s.get("fond"): e["image"] = [f"https://sarahprod.com/images/{slug}/{s['fond']}"]
+        evts.append(e)
     if not evts: return ""
     return '<script type="application/ld+json">' + _json.dumps({"@context": "https://schema.org", "@graph": evts}, ensure_ascii=False) + '</script>'
 
@@ -567,7 +583,10 @@ def faq(slug, s):
                        f"la billetterie officielle de la représentation ({_liste_fr(noms)})."
                        + (f" Les places sont à partir de {s['prix']}\u00a0€, hors frais de location." if s.get("prix") else "")))
     else:
-        qr.append((f"Quand passe {t} près de chez moi ?", f"Les prochaines dates de {t} seront annoncées sur cette page et sur sarahprod.com dès leur ouverture."))
+        if s.get("periode") and slug == "jungle-book":
+            qr.append((f"Quand et où voir {t} ?", f"{t} se joue tous les jours du 19 décembre 2026 au 21 février 2027 à l'Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e. Les dates de la tournée seront annoncées sur cette page."))
+        else:
+            qr.append((f"Quand passe {t} près de chez moi ?", f"Les prochaines dates de {t} seront annoncées sur cette page et sur sarahprod.com dès leur ouverture."))
     scene = dict(s["fiche"]).get("Sur scène")
     if scene and scene != AC:
         qr.append((f"Qui est sur scène dans {t} ?", scene + "."))
@@ -619,6 +638,10 @@ def page(slug, s, existants):
                       for n, a, c in disposition_photos(photos, os.path.join(SITE, "images", slug)))
     vign = ""
     su = s.get("salle_unique")
+    per = s.get("periode")
+    per_txt = "Tous les jours du 19 décembre 2026 au 21 février 2027 à l'Apollo Théâtre, à Paris. Les dates de la tournée suivront : laissez votre email pour être prévenu." if per and slug == "jungle-book" else ""
+    per_jour = "19 DÉC.<span>AU 21 FÉVRIER</span>" if per_txt else "PARIS<span>À L'AFFICHE</span>"
+    su_adr = f"{per[2]}, {su[1]} 11e" if per_txt else (su[1] if su else "")
     cache_dates = 'hidden' if su else ''
     if s.get("bientot"):
         cache_dates = 'hidden'
@@ -638,11 +661,11 @@ def page(slug, s, existants):
       dates_section = (f'''<section class="blanc section g" id="dates">
   <div class="c">
     <div class="entete">
-      <h2 class="a-venir">Tournée<br><span>à venir</span></h2>
-      <p>En attendant les dates de la tournée, le spectacle se joue à l'Apollo Théâtre, à Paris. Laissez votre email pour être prévenu.</p>
+      <h2 class="a-venir">{"À l'affiche<br><span>à Paris</span>" if per_txt else "Tournée<br><span>à venir</span>"}</h2>
+      <p>{E(per_txt) if per_txt else "En attendant les dates de la tournée, le spectacle se joue à l'Apollo Théâtre, à Paris. Laissez votre email pour être prévenu."}</p>
     </div>
     <div class="liste">
-      <a class="d" href="{E(su[2])}" target="_blank" rel="noopener"><div class="jour">PARIS<span>À L'AFFICHE</span></div><div class="lieu">{E(su[0])}<small>{E(su[1])}</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>
+      <a class="d" href="{E(su[2])}" target="_blank" rel="noopener"><div class="jour">{per_jour}</div><div class="lieu">{E(su[0])}<small>{E(su_adr)}</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>
       <a class="d" href="/#alertes"><div class="jour">BIENTÔT<span>TOURNÉE</span></div><div class="lieu">Nouvelles villes<small>Dates bientôt annoncées</small></div><div class="pays"></div><span class="acheter">Être prévenu</span></a>
     </div>
   </div>
