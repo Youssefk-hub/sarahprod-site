@@ -199,17 +199,17 @@ SPECTACLES = {
  "jungle-book": dict(
     titre="Le Livre de la Jungle le Musical", t1="Le Livre de la Jungle", t2="le Musical", cat="Spectacle familial",
     seo_title="Le Livre de la Jungle le Musical, Apollo Théâtre Paris | Sarah Prod",
-    seo_desc="Le Livre de la Jungle le Musical à l'Apollo Théâtre, Paris 11e : tous les jours du 19 décembre 2026 au 21 février 2027. Un spectacle musical pour toute la famille.",
+    seo_desc="Le Livre de la Jungle le Musical à l'Apollo Théâtre, Paris 11e : 18 séances à 14h pendant les vacances de Noël et en février, du 19 décembre 2026 au 21 février 2027. Un spectacle musical pour toute la famille.",
     accroche="L'aventure magique de Mowgli prend vie dans un spectacle féerique pour toute la famille.",
     infos=[("APOLLO", "Théâtre, Paris"), ("+", "en tournée")],
     texte=["L'aventure magique de Mowgli prend vie dans un spectacle féerique pour toute la famille.",
            "Des décors luxuriants, des costumes époustouflants et une mise en scène enchanteresse transportent petits et grands au cœur de la jungle."],
     fiche=[("Genre", "Spectacle familial"), ("Lieu", "Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e"),
-           ("Dates", "Tous les jours du 19 décembre 2026 au 21 février 2027"),
+           ("Dates", "18 séances du 19 décembre 2026 au 21 février 2027 : vacances de Noël (19 décembre au 2 janvier) et février (6 au 21 février)"), ("Horaire", "14h00"),
            ("Durée", AC), ("Âge conseillé", "Enfants de 6 à 12 ans, tout public"), ("Tarifs", AC)],
-    dates=[],
+    dates=[('19/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('22/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('23/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('24/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('26/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('28/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('29/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('30/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('02/01/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('06/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('07/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('08/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('13/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('14/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('15/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('20/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('21/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France')],
     periode=("2026-12-19", "2027-02-21", "18 rue du Faubourg du Temple", "75011"),
-    salle_unique=("Apollo Théâtre", "Paris", "https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893"),
+    salle_unique=("Apollo Théâtre", "Paris", "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893"),
     fond="photo-01.jpg", fond_pos="30% 40%", h1_size="clamp(48px,6.4vw,98px)",
     video="/videos/jungle-book-teaser.mp4", poster="photo-03.jpg",
     grandes=[(1, "Mowgli et Baloo"), (3, "Le roi Louie et ses singes"), (8, "Mowgli et Bagheera"), (2, "La meute des loups recueille Mowgli"),
@@ -217,7 +217,7 @@ SPECTACLES = {
              (5, "Les loups en costume"), (7, "La danse des papillons")],
     vignettes=[], credit="",
     final_titre="Une sortie en famille au cœur de la jungle",
-    final_texte="Tous les jours à l'Apollo Théâtre, à Paris, du 19 décembre 2026 au 21 février 2027.",
+    final_texte="À l'Apollo Théâtre, à Paris : pendant les vacances de Noël et en février, jusqu'au 21 février 2027.",
  ),
  "cendrillon": dict(
     titre="Cendrillon Le Musical", t1="Cendrillon", t2="Le Musical", cat="Spectacle familial",
@@ -434,6 +434,7 @@ LIENS = {
  ("sardou","Rouen"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-rouen-22202783/",
  ("sardou","Beauvais"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-elispace-beauvais-21924886/",
  ("sardou","Perpignan"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-auditorium-charles-trenet-22256338/",
+ ("jungle-book","Paris"):"https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893",
  ("sardou","Biarritz"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-gare-du-midi-biarritz-22157006/",
  ("sardou","Toulouse","Casino Barrière · séance 1"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-casino-barriere-toulouse-22107933/",
  ("sardou","Toulouse","Casino Barrière · séance 2"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-casino-barriere-toulouse-22107934/",
@@ -444,7 +445,7 @@ BILLETTERIE = {
  "flashdance": "https://www.ticketmaster.fr/fr/artiste/flashdance/idartiste/751",
  "dirty-dancing": "https://www.leclercbilletterie.com/fr/artiste/dirty-dancing-tribute/idartiste/63220",
  "sardou": "https://www.francebillet.com/en/artist/generations-connemara-tribute-sardou/?inApp=true",
- "jungle-book": "https://www.ticketmaster.fr/fr/resultat?ipSearch=livre%20de%20la%20jungle",
+ "jungle-book": "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893",
 }
 def lien_de(slug, ville, salle=None):
     return LIENS.get((slug, ville, salle)) or LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
@@ -482,7 +483,7 @@ def json_ld(slug, s):
                                 "priceCurrency": "CHF" if pays_ == "Suisse" else "EUR"}
         evts.append(e)
     su, per = s.get("salle_unique"), s.get("periode")
-    if su and per:
+    if su and per and not s["dates"]:
         e = {"@type": "Event", "name": f"{s['titre']} à l'{su[0]}" if su[0][0] in "AEIOUÉ" else f"{s['titre']} au {su[0]}",
              "startDate": per[0], "endDate": per[1],
              "eventStatus": "https://schema.org/EventScheduled",
@@ -556,7 +557,7 @@ def fil_ariane(slug, titre):
     return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>'
 
 VENDEURS = [("ticketmaster", "Ticketmaster"), ("leclercbilletterie", "E.Leclerc Billetterie"), ("francebillet", "France Billet"),
-             ("fnacspectacles", "Fnac Spectacles"), ("utick", "Utick"), ("trium", "billetterie de la salle")]
+             ("fnacspectacles", "Fnac Spectacles"), ("billetreduc", "BilletRéduc"), ("utick", "Utick"), ("trium", "billetterie de la salle")]
 def _periode(dates):
     """« de janvier à avril 2027 », « en novembre 2026 » ou « de novembre 2026 à janvier 2027 »."""
     (_, m1, a1), (_, m2, a2) = dates[0][0].split("/"), dates[-1][0].split("/")
@@ -575,7 +576,9 @@ def faq(slug, s):
     dates = s["dates"] if not s.get("bientot") else []
     if dates:
         villes = list(dict.fromkeys(v for _, v, *_ in dates))
-        rep = (f"{t} est en tournée {_periode(dates)}, avec {len(dates)} représentation{'s' if len(dates) > 1 else ''} "
+        su_ = s.get("salle_unique")
+        rep = (f"{t} se joue à l'{su_[0]}, 18 rue du Faubourg du Temple, Paris 11e, à 14h : {len(dates)} séances pendant les vacances de Noël "
+               f"(du 19 décembre 2026 au 2 janvier 2027) et en février (du 6 au 21 février 2027). La liste des dates de cette page donne chaque séance.") if su_ else (f"{t} est en tournée {_periode(dates)}, avec {len(dates)} représentation{'s' if len(dates) > 1 else ''} "
                f"à {_liste_fr(villes)}. La liste des dates de cette page donne pour chacune le jour, la ville et la salle.")
         qr.append((f"Quand et où voir {t} ?", rep))
         hotes = {lien_de(slug, v) for _, v, *_ in dates if lien_de(slug, v)}
@@ -652,11 +655,11 @@ def page(slug, s, existants):
         salle_html = f"<small>{E(salle)}</small>" if salle else ""
         debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}">'
         fin = '<span class="acheter">Acheter un billet</span></a>' if lien else '<span class="acheter attente">Billetterie bientôt ouverte</span></div>'
-        if salle:
+        if salle and not s.get("salle_unique"):
             debut = debut.replace('class="d', 'class="d a-plan', 1)
         lignes.append(debut + f'<div class="jour">{j}<span>{JOURS[_dt.date(int(a), int(mnum), int(j)).weekday()]}</span></div>'
                       f'<div class="lieu">{E(ville)}{salle_html}</div><div class="pays">{E(pays)}</div>' + fin)
-        if salle:
+        if salle and not s.get("salle_unique"):
             lignes.append(plan_html(salle.split(" · ")[0] + ", " + ville))
     dates_html = "\n".join(lignes)
     filtre = ""
@@ -677,7 +680,7 @@ def page(slug, s, existants):
     vign = ""
     su = s.get("salle_unique")
     per = s.get("periode")
-    per_txt = "Tous les jours du 19 décembre 2026 au 21 février 2027 à l'Apollo Théâtre, à Paris. Les dates de la tournée suivront : laissez votre email pour être prévenu." if per and slug == "jungle-book" else ""
+    per_txt = "18 séances à 14h à l'Apollo Théâtre, à Paris : pendant les vacances de Noël, du 19 décembre au 2 janvier, puis en février, du 6 au 21. Choisissez votre date, le bouton vous emmène sur la billetterie BilletRéduc." if per and slug == "jungle-book" else ""
     per_jour = "19 DÉC.<span>AU 21 FÉVRIER</span>" if per_txt else "PARIS<span>À L'AFFICHE</span>"
     su_adr = f"{per[2]}, {su[1]} 11e" if per_txt else (su[1] if su else "")
     avis_html = ('      <p class="avis-ext"><b>10/10</b> sur BilletRéduc (33 avis spectateurs au 4 décembre 2026) · '
@@ -705,7 +708,7 @@ def page(slug, s, existants):
       <p>{E(per_txt) if per_txt else "En attendant les dates de la tournée, le spectacle se joue à l'Apollo Théâtre, à Paris. Laissez votre email pour être prévenu."}</p>
     </div>
     <div class="liste">
-      <a class="d{' a-plan' if per else ''}" href="{E(su[2])}" target="_blank" rel="noopener"><div class="jour">{per_jour}</div><div class="lieu">{E(su[0])}<small>{E(su_adr)}</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>
+{dates_html if s["dates"] else f'      <a class="d{" a-plan" if per else ""}" href="{E(su[2])}" target="_blank" rel="noopener"><div class="jour">{per_jour}</div><div class="lieu">{E(su[0])}<small>{E(su_adr)}</small></div><div class="pays"></div><span class="acheter">Acheter un billet</span></a>'}
 {plan_html(su[0] + ", " + (per[2] + ", " + per[3] + " " if per else "") + su[1]) if per else ""}
 {avis_html}
       <a class="d" href="/#alertes"><div class="jour">BIENTÔT<span>TOURNÉE</span></div><div class="lieu">Nouvelles villes<small>Dates bientôt annoncées</small></div><div class="pays"></div><span class="acheter">Être prévenu</span></a>
@@ -804,10 +807,10 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
       <h2>Les dates<br>de la tournée</h2>
       <p>Choisissez votre ville. Le bouton vous emmène directement sur la billetterie de la date.</p>
     </div>
-{filtre}    <div class="liste" id="liste">
-{dates_html}
+{"" if su else filtre}    <div class="liste" id="liste">
+{"" if su else dates_html}
     </div>
-{plus_btn}  </div>
+{"" if su else plus_btn}  </div>
 </section>
 
 <section class="section g">
