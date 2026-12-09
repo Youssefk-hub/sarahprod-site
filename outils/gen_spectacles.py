@@ -314,19 +314,28 @@ SPECTACLES = {
  "mamma-mia": dict(
     titre="Mama Mia ! Célébration ABBA", t1="Mama Mia !", t2="Célébration ABBA", cat="Concert hommage",
     seo_title="Mama Mia ! Célébration ABBA, création 2028 | Sarah Prod",
-    seo_desc="Mama Mia ! Célébration ABBA : Dancing Queen, Waterloo, Super Trouper… un spectacle festif pour toute la famille. Nouvelle création 2028.",
+    seo_desc="Mama Mia ! Célébration ABBA : Dancing Queen, Waterloo, Super Trouper… un spectacle festif pour toute la famille. Nouvelle création 2028 : 10 dates en avril 2028, d'Évry à Compiègne. Billetterie bientôt ouverte.",
     accroche="Une célébration explosive de l'un des groupes les plus iconiques de l'histoire de la musique pop.",
-    infos=[("2028", "nouvelle création"), ("DATES", "à venir")],
+    infos=[("10", "représentations"), ("AVRIL", "2028")],
     texte=["MAMA MIA ! Célébration ABBA, c'est une célébration explosive de l'un des groupes les plus iconiques de l'histoire de la musique pop.",
            "Revivez la magie des années 70 et 80 à travers les plus grands tubes qui ont fait danser le monde entier : Dancing Queen, Waterloo, Super Trouper, Fernando, The Winner Takes It All, Gimme! Gimme! Gimme!...",
            "Un spectacle coloré, festif et entraînant porté par des artistes talentueux qui rendent un vibrant hommage à ABBA. Costumes pailletés, mise en scène grandiose et énergie communicative garantie — un moment de pur bonheur pour toute la famille !"],
-    fiche=[("Genre", "Concert hommage à ABBA"), ("Création", "2028"), ("Public", "Toute la famille"), ("Durée", AC), ("Tarifs", AC)],
-    dates=[], bientot=True,
+    fiche=[("Genre", "Concert hommage à ABBA"), ("Création", "2028"), ("Tournée", "Avril 2028"), ("Pays", "France"), ("Public", "Toute la famille"), ("Durée", AC), ("Tarifs", AC)],
+    dates=[('01/04/28', 'Évry', 'Les Arènes', ''),
+           ('02/04/28', 'Melun', "L'Escale", ''),
+           ('07/04/28', 'Châteauneuf-sur-Isère', 'O Lac', ''),
+           ('08/04/28', 'Le Thor', 'Auditorium Jean Moulin', ''),
+           ('09/04/28', 'Sanary-sur-Mer', 'Théâtre Galli', ''),
+           ('21/04/28', 'Hem', 'Le Zéphir', ''),
+           ('22/04/28', 'Arras', 'Casino', ''),
+           ('23/04/28', 'Péronne', 'Espace Mac Orlan', ''),
+           ('28/04/28', 'Valenciennes', 'Cité des Congrès', ''),
+           ('29/04/28', 'Compiègne', 'Le Tigre', '')],
     fond="fond.jpg", fond_pos="55% 50%", h1_size="clamp(52px,7.6vw,120px)",
     video="/videos/mamma-mia-teaser.mp4", poster="poster.jpg",
     grandes=[], vignettes=[], credit="",
-    final_titre="Mama Mia ! arrive en 2028",
-    final_texte="Les premières dates seront annoncées ici. Laissez votre email pour être prévenu en premier.",
+    final_titre="Mama Mia ! passe près de chez vous",
+    final_texte="10 représentations en avril 2028, d'Évry à Compiègne.",
  ),
  "gitans": dict(
     titre="Gitan(s) Le Musical", t1="Gitan(s)", t2="Le Musical", cat="Comédie musicale",
@@ -443,7 +452,7 @@ BILLETTERIE = {
 }
 # Villes dont la billetterie n'est pas encore ouverte : affichage « (Bientôt en vente) » à côté de la ville, sans bouton d'achat.
 # Pour ouvrir la vente d'une date : retirer la ville de cette liste (le lien reste dans LIENS).
-BIENTOT_EN_VENTE = {("sardou", "Avignon"), ("sardou", "Châteauneuf-sur-Isère"), ("sardou", "Montélimar"), ("sardou", "Genève")}
+BIENTOT_EN_VENTE = {("sardou", "Avignon"), ("sardou", "Châteauneuf-sur-Isère"), ("sardou", "Montélimar"), ("sardou", "Genève"), ("mamma-mia", "Châteauneuf-sur-Isère"), ("mamma-mia", "Sanary-sur-Mer")}
 NOTE_BIENTOT = "Bientôt en vente"
 def note_de(slug, ville):
     return NOTE_BIENTOT if (slug, ville) in BIENTOT_EN_VENTE else ""
