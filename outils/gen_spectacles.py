@@ -150,9 +150,9 @@ SPECTACLES = {
  "sardou": dict(
     titre="Générations Connemara", t1="Générations", t2="Connemara", cat="Concert hommage",
     seo_title="Générations Connemara : hommage à Sardou, tournée 2028",
-    seo_desc="Générations Connemara, le concert hommage à Michel Sardou : 37 dates en France et en Suisse de janvier à avril 2028 (Lyon, Marseille, Genève, Lille…). Billets dès 39 €.",
+    seo_desc="Générations Connemara, le concert hommage à Michel Sardou : 35 dates en France et en Suisse de janvier à avril 2028 (Lyon, Nice, Genève, Lille…). Billets dès 39 €.",
     accroche="Un hommage grandiose à l'un des plus grands artistes français.",
-    infos=[("37", "représentations"), ("JANVIER - AVRIL", "2028")],
+    infos=[("35", "représentations"), ("JANVIER - AVRIL", "2028")],
     prix="39",
     texte=["Un hommage grandiose à l'un des plus grands artistes français.",
            "Les chansons emblématiques de Michel Sardou reprises avec puissance et émotion dans un concert spectaculaire qui traverse les générations."],
@@ -177,7 +177,6 @@ SPECTACLES = {
            ('11/03/28', 'Châteauneuf-sur-Isère', 'O Lac', ''),
            ('17/03/28', 'Pau', 'Zénith', ''),
            ('18/03/28', 'Bordeaux', 'Théâtre Fémina', ''),
-           ('23/03/28', 'Bourg-en-Bresse', 'Ekinox', ''),
            ('24/03/28', 'Roanne', 'Le Scarabée', ''),
            ('25/03/28', 'Annecy', 'Arcadium', ''),
            ('26/03/28', 'Grenoble', 'Summum', ''),
@@ -187,7 +186,6 @@ SPECTACLES = {
            ('02/04/28', 'Toulouse', 'Casino Barrière · séance 2', ''),
            ('07/04/28', 'Nice', 'Nikaïa', ''),
            ('08/04/28', 'Toulon', 'Zénith', ''),
-           ('09/04/28', 'Marseille', 'Le Dôme', ''),
            ('15/04/28', 'Genève', '', 'Suisse'),
            ('20/04/28', 'Nantes', 'Zénith', ''),
            ('21/04/28', 'Caen', 'Zénith', ''),
@@ -199,7 +197,7 @@ SPECTACLES = {
     video="/videos/sardou-teaser.mp4", poster="poster.jpg",
     grandes=[], vignettes=[], credit="",
     final_titre="Générations Connemara passe près de chez vous",
-    final_texte="37 représentations de janvier à avril 2028, d'Évry à Biarritz, et Genève.",
+    final_texte="35 représentations de janvier à avril 2028, d'Évry à Biarritz, et Genève.",
  ),
  "jungle-book": dict(
     titre="Le Livre de la Jungle le Musical", t1="Le Livre de la Jungle", t2="le Musical", cat="Spectacle familial",
@@ -426,7 +424,6 @@ LIENS = {
  ("sardou","Lyon"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-lamphitheatre-3000-21972228/",
  ("sardou","Nice"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-palais-nikaia-nice-22122576/",
  ("sardou","Toulon"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-toulon-22122674/",
- ("sardou","Marseille"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-dome-22122673/",
  ("sardou","Nantes"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-nantes-metropole-22149306/",
  ("sardou","Caen"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-caen-normandie-22202782/",
  ("sardou","Rouen"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-zenith-de-rouen-22202783/",
@@ -445,7 +442,16 @@ BILLETTERIE = {
  "sardou": "https://www.francebillet.com/en/artist/generations-connemara-tribute-sardou/?inApp=true",
  "jungle-book": "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893",
 }
+# Villes dont la billetterie n'est pas encore ouverte : affichage « (Bientôt en vente) » à côté de la ville, sans bouton d'achat.
+# Pour ouvrir la vente d'une date : retirer la ville de cette liste (le lien reste dans LIENS).
+BIENTOT_EN_VENTE = {("sardou", "Avignon"), ("sardou", "Châteauneuf-sur-Isère"), ("sardou", "Montélimar"), ("sardou", "Genève")}
+NOTE_BIENTOT = "Bientôt en vente"
+def note_de(slug, ville):
+    return NOTE_BIENTOT if (slug, ville) in BIENTOT_EN_VENTE else ""
+
 def lien_de(slug, ville, salle=None):
+    if (slug, ville) in BIENTOT_EN_VENTE:
+        return ""
     if slug == "jungle-book" and ville != "Paris":
         return ""  # le lien général de ce spectacle est celui de l'Apollo : pas pour les villes de la tournée
     return LIENS.get((slug, ville, salle)) or LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
@@ -656,12 +662,14 @@ def _rows(slug, s, liste, plans):
         if lien: ancre = lien
         nom_salle = salle.split(" · ")[0]
         salle_html = f"<small>{E(salle.lstrip(' ·'))}</small>" if salle else ""
+        _n = note_de(slug, ville)
+        note_html = f' <span class="bientot" style="font-size:.7em;font-weight:400;opacity:.85;white-space:nowrap">({E(_n)})</span>' if _n else ""
         debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}">'
         fin = '<span class="acheter">Acheter un billet</span></a>' if lien else '<span class="acheter attente">Billetterie bientôt ouverte</span></div>'
         if nom_salle and plans:
             debut = debut.replace('class="d', 'class="d a-plan', 1)
         lignes.append(debut + f'<div class="jour">{j}<span>{JOURS[_dt.date(int(a), int(mnum), int(j)).weekday()]}</span></div>'
-                      f'<div class="lieu">{E(ville)}{salle_html}</div><div class="pays">{E(pays)}</div>' + fin)
+                      f'<div class="lieu">{E(ville)}{note_html}{salle_html}</div><div class="pays">{E(pays)}</div>' + fin)
         if nom_salle and plans:
             lignes.append(plan_html(salle.split(" · ")[0] + ", " + ville))
     return "\n".join(lignes)
@@ -956,7 +964,7 @@ for _slug, _s in SPECTACLES.items():
     for _d, _v, _salle, _p in _s["dates"]:
         _j, _m, _a = _d.split("/")
         _toutes.append((f"20{_a}{_m}{_j}", {"j": _j, "m": MOIS_LONG[_m], "a": "20" + _a, "ville": _v, "salle": _salle.lstrip(" ·"), "s": _slug,
-                                           "l": lien_de(_slug, _v, _salle)}))
+                                           "l": lien_de(_slug, _v, _salle), **({"n": note_de(_slug, _v)} if note_de(_slug, _v) else {})}))
 _toutes.sort(key=lambda x: x[0])
 _js = ("const DATES_BRUTES = [\n" + ",\n".join("  " + _json.dumps(x, ensure_ascii=False) for _, x in _toutes) + "\n];"
        "\n/* seules les dates à venir s'affichent : une date passée disparaît d'elle-même le lendemain */"
