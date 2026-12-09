@@ -213,8 +213,9 @@ SPECTACLES = {
            "Des décors luxuriants, des costumes époustouflants et une mise en scène enchanteresse transportent petits et grands au cœur de la jungle."],
     fiche=[("Genre", "Spectacle familial"), ("Lieu", "Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e"),
            ("Dates", "18 séances du 19 décembre 2026 au 21 février 2027 : vacances de Noël (19 décembre au 2 janvier) et février (6 au 21 février)"), ("Horaire", "14h00"),
+           ("Tournée", "6 dates du 31 octobre au 21 novembre 2027 : Barbières, Hem, Péronne, Valenciennes, Évry et Hyères"),
            ("Durée", AC), ("Âge conseillé", "Enfants de 6 à 12 ans, tout public"), ("Tarifs", AC)],
-    dates=[('19/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('22/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('23/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('24/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('26/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('28/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('29/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('30/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('02/01/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('06/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('07/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('08/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('13/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('14/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('15/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('20/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('21/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France')],
+    dates=[('19/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('22/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('23/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('24/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('26/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('28/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('29/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('30/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('02/01/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('06/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('07/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('08/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('13/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('14/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('15/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('20/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('21/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/10/27', 'Barbières', ' · 14h00', 'France'), ('06/11/27', 'Hem', ' · 14h00', 'France'), ('07/11/27', 'Péronne', 'Espace Mac Orlan · 14h00', 'France'), ('13/11/27', 'Valenciennes', 'Cité des Congrès Watteau · 14h00', 'France'), ('14/11/27', 'Évry', "L'Agora · 14h00", 'France'), ('21/11/27', 'Hyères', ' · 14h00', 'France')],
     periode=("2026-12-19", "2027-02-21", "18 rue du Faubourg du Temple", "75011"),
     salle_unique=("Apollo Théâtre", "Paris", "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893"),
     fond="photo-01.jpg", fond_pos="30% 40%", h1_size="clamp(48px,6.4vw,98px)",
@@ -451,6 +452,8 @@ BILLETTERIE = {
  "jungle-book": "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893",
 }
 def lien_de(slug, ville, salle=None):
+    if slug == "jungle-book" and ville != "Paris":
+        return ""  # le lien général de ce spectacle est celui de l'Apollo : pas pour les villes de la tournée
     return LIENS.get((slug, ville, salle)) or LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
 MOIS_NUM = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}
 CSV_INFO = {}
@@ -580,8 +583,12 @@ def faq(slug, s):
     if dates:
         villes = list(dict.fromkeys(v for _, v, *_ in dates))
         su_ = s.get("salle_unique")
-        rep = (f"{t} se joue à l'{su_[0]}, 18 rue du Faubourg du Temple, Paris 11e, à 14h : {len(dates)} séances pendant les vacances de Noël "
-               f"(du 19 décembre 2026 au 2 janvier 2027) et en février (du 6 au 21 février 2027). La liste des dates de cette page donne chaque séance.") if su_ else (f"{t} est en tournée {_periode(dates)}, avec {len(dates)} représentation{'s' if len(dates) > 1 else ''} "
+        _ap = [x for x in dates if x[2].startswith(su_[0])] if su_ else dates
+        _tr = [x for x in dates if x not in _ap]
+        rep = (f"{t} se joue à l'{su_[0]}, 18 rue du Faubourg du Temple, Paris 11e, à 14h : {len(_ap)} séances pendant les vacances de Noël "
+               f"(du 19 décembre 2026 au 2 janvier 2027) et en février (du 6 au 21 février 2027)."
+               + (f" Le spectacle part ensuite en tournée, à 14h, du 31 octobre au 21 novembre 2027 : {_liste_fr(list(dict.fromkeys(v for _, v, *_x in _tr)))}." if _tr else "")
+               + " La liste des dates de cette page donne chaque séance.") if su_ else (f"{t} est en tournée {_periode(dates)}, avec {len(dates)} représentation{'s' if len(dates) > 1 else ''} "
                f"à {_liste_fr(villes)}. La liste des dates de cette page donne pour chacune le jour, la ville et la salle.")
         qr.append((f"Quand et où voir {t} ?", rep))
         hotes = {lien_de(slug, v) for _, v, *_ in dates if lien_de(slug, v)}
@@ -642,12 +649,10 @@ def cast_html(slug, s):
 </section>
 """
 
-def page(slug, s, existants):
-    img = f"/images/{slug}/"
-    pays_list = sorted({p for *_, p in s["dates"] if p})
-    # dates groupées par mois
+def _rows(slug, s, liste, plans):
+    """Lignes de la liste des dates (groupées par mois)."""
     lignes, mois_courant = [], None
-    for d, ville, salle, pays in s["dates"]:
+    for d, ville, salle, pays in liste:
         j, m, a, mnum = jour_mois(d)
         if (mnum, a) != mois_courant:
             mois_courant = (mnum, a)
@@ -655,16 +660,27 @@ def page(slug, s, existants):
         ancre = f"#weezevent-{slug}-{ville.lower().replace(' ', '-').replace('/', '-')}"
         lien = lien_de(slug, ville, salle)
         if lien: ancre = lien
-        salle_html = f"<small>{E(salle)}</small>" if salle else ""
+        nom_salle = salle.split(" · ")[0]
+        salle_html = f"<small>{E(salle.lstrip(' ·'))}</small>" if salle else ""
         debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}">'
         fin = '<span class="acheter">Acheter un billet</span></a>' if lien else '<span class="acheter attente">Billetterie bientôt ouverte</span></div>'
-        if salle and not s.get("salle_unique"):
+        if nom_salle and plans:
             debut = debut.replace('class="d', 'class="d a-plan', 1)
         lignes.append(debut + f'<div class="jour">{j}<span>{JOURS[_dt.date(int(a), int(mnum), int(j)).weekday()]}</span></div>'
                       f'<div class="lieu">{E(ville)}{salle_html}</div><div class="pays">{E(pays)}</div>' + fin)
-        if salle and not s.get("salle_unique"):
+        if nom_salle and plans:
             lignes.append(plan_html(salle.split(" · ")[0] + ", " + ville))
-    dates_html = "\n".join(lignes)
+    return "\n".join(lignes)
+
+def page(slug, s, existants):
+    img = f"/images/{slug}/"
+    pays_list = sorted({p for *_, p in s["dates"] if p})
+    # Livre de la Jungle : séances de l'Apollo d'un côté, villes de la tournée de l'autre
+    _su = s.get("salle_unique")
+    apollo = [x for x in s["dates"] if x[2].startswith(_su[0])] if _su else s["dates"]
+    tour = [x for x in s["dates"] if x not in apollo]
+    dates_html = _rows(slug, s, apollo, not _su)
+    tour_html = _rows(slug, s, tour, True) if tour else ""
     filtre = ""
     if len(s["dates"]) > 0:
         filtre = ('    <label class="filtre-ville"><span>Chercher une ville</span>'
@@ -689,6 +705,18 @@ def page(slug, s, existants):
     avis_html = ('      <p class="avis-ext"><b>10/10</b> sur BilletRéduc (33 avis spectateurs au 4 décembre 2026) · '
                  '<a href="https://www.billetreduc.com/spectacle/le-livre-de-la-jungle-406893" target="_blank" rel="noopener">Lire les avis</a></p>') if per_txt else ""
     cache_dates = 'hidden' if su else ''
+    tour_section = (f'''<section class="blanc section g" id="tournee">
+  <div class="c">
+    <div class="entete">
+      <h2>Tournée<br><span>2027</span></h2>
+      <p>Le spectacle part en tournée à l'automne 2027. La billetterie de chaque ville ouvrira bientôt.</p>
+    </div>
+    <div class="liste">
+{tour_html}
+    </div>
+  </div>
+</section>
+''') if tour_html else ""
     if s.get("bientot"):
         cache_dates = 'hidden'
         dates_section = f'''<section class="blanc section g" id="dates">
@@ -804,7 +832,7 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
 </section>
 
 {dates_section}
-<section class="blanc section g" id="dates" {cache_dates}>
+{tour_section}<section class="blanc section g" id="dates" {cache_dates}>
   <div class="c">
     <div class="entete">
       <h2>Les dates<br>de la tournée</h2>
@@ -933,7 +961,7 @@ for _slug, _s in SPECTACLES.items():
     if _s.get("bientot"): continue
     for _d, _v, _salle, _p in _s["dates"]:
         _j, _m, _a = _d.split("/")
-        _toutes.append((f"20{_a}{_m}{_j}", {"j": _j, "m": MOIS_LONG[_m], "a": "20" + _a, "ville": _v, "salle": _salle, "s": _slug,
+        _toutes.append((f"20{_a}{_m}{_j}", {"j": _j, "m": MOIS_LONG[_m], "a": "20" + _a, "ville": _v, "salle": _salle.lstrip(" ·"), "s": _slug,
                                            "l": lien_de(_slug, _v, _salle)}))
 _toutes.sort(key=lambda x: x[0])
 _js = ("const DATES_BRUTES = [\n" + ",\n".join("  " + _json.dumps(x, ensure_ascii=False) for _, x in _toutes) + "\n];"
