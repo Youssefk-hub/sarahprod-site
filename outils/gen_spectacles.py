@@ -32,15 +32,13 @@ SPECTACLES = {
     seo_title="Grease Is The Word : le spectacle Grease en tournée | Sarah Prod",
     seo_desc="Grease Is The Word, la comédie musicale rock'n'roll des années 50 avec les chansons culte du film. Dates de la tournée en France, billets en ligne.",
     accroche="Replongez dans l'univers électrisant des années 50 ! Rock'n'roll, romance et rébellion se mêlent dans ce spectacle culte qui fait vibrer toutes les générations.",
-    infos=[("13", "dates"), ("2026-2027", "tournée"), ("1", "pays : France")],
+    infos=[("11", "dates"), ("2027", "tournée"), ("1", "pays : France")],
     texte=["Replongez dans l'univers électrisant des années 50 !",
            "Rock'n'roll, romance et rébellion se mêlent dans ce spectacle culte qui fait vibrer toutes les générations.",
            "Des chorégraphies endiablées, des tubes inoubliables et une énergie contagieuse."],
-    fiche=[("Genre", "Comédie musicale"), ("Tournée", "Novembre 2026 à novembre 2027"), ("Pays", "France"),
+    fiche=[("Genre", "Comédie musicale"), ("Tournée", "Mars à novembre 2027"), ("Pays", "France"),
            ("Durée", AC), ("Distribution", AC), ("Tarifs", AC)],
-    dates=[('27/11/26', 'Saint-Quentin', 'Le Splendid', 'France'),
-           ('28/11/26', 'Compiègne', 'Le Tigre', 'France'),
-           ('26/03/27', 'Guilherand-Granges', '', 'France'),
+    dates=[('26/03/27', 'Guilherand-Granges', '', 'France'),
            ('09/04/27', 'Fourmies', '', 'France'),
            ('10/04/27', 'Fourmies', '', 'France'),
            ('23/04/27', 'Vias', '', 'France'),
@@ -58,7 +56,7 @@ SPECTACLES = {
     vignettes=list(range(1, 8)),
     credit="Certaines photos : crédit Bureau France pour La République des Pyrénées.",
     final_titre="Grease passe près de chez vous",
-    final_texte="Treize soirs en France, de novembre 2026 à novembre 2027.",
+    final_texte="Onze soirs en France, de mars à novembre 2027.",
  ),
  "flashdance": dict(
     titre="Flashdance The Musical", t1="Flashdance", t2="The Musical", cat="Comédie musicale",
@@ -366,8 +364,6 @@ FONTS = '<link rel="preload" href="/fonts/antonio-latin-700-normal.woff2" as="fo
 import csv, json as _json, re as _re
 LIENS = {
  # Liens d'achat directs par date (sites de vente officiels). Aucune date ne renvoie vers Weezevent.
- ("grease","Saint-Quentin"):"https://www.fnacspectacles.com/event/grease-is-the-word-le-splendid-st-quentin-20180705/",
- ("grease","Compiègne"):"https://nuitsdartistes.trium.fr/fr/t/-/event/61019",
  # Flashdance : page Ticketmaster de chaque date (relevé du 30/11/2026)
  ("flashdance","Évry"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/657565",
  ("flashdance","Clermont-Ferrand"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643705",
