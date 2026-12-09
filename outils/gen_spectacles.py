@@ -150,9 +150,9 @@ SPECTACLES = {
  "sardou": dict(
     titre="Générations Connemara", t1="Générations", t2="Connemara", cat="Concert hommage",
     seo_title="Générations Connemara : hommage à Sardou, tournée 2028",
-    seo_desc="Générations Connemara, le concert hommage à Michel Sardou : 35 dates en France et en Suisse de janvier à avril 2028 (Lyon, Nice, Genève, Lille…). Billets dès 39 €.",
+    seo_desc="Générations Connemara, le concert hommage à Michel Sardou : 34 dates en France et en Suisse de janvier à avril 2028 (Lyon, Nice, Genève, Lille…). Billets dès 39 €.",
     accroche="Un hommage grandiose à l'un des plus grands artistes français.",
-    infos=[("35", "représentations"), ("JANVIER - AVRIL", "2028")],
+    infos=[("34", "représentations"), ("JANVIER - AVRIL", "2028")],
     prix="39",
     texte=["Un hommage grandiose à l'un des plus grands artistes français.",
            "Les chansons emblématiques de Michel Sardou reprises avec puissance et émotion dans un concert spectaculaire qui traverse les générations."],
@@ -161,7 +161,6 @@ SPECTACLES = {
     dates=[('13/01/28', 'Évry', "L'Agora · avant-première", ''),
            ('14/01/28', 'Saint-Quentin', 'Le Splendid', ''),
            ('15/01/28', 'Lille', 'Théâtre Sébastopol', ''),
-           ('16/01/28', 'Boulogne-sur-Mer', "L'Embarcadère", ''),
            ('22/01/28', 'Troyes', 'Le Cube', ''),
            ('23/01/28', 'Amiens', 'Zénith', ''),
            ('29/01/28', 'Mouilleron-le-Captif', 'Vendéespace', ''),
@@ -197,7 +196,7 @@ SPECTACLES = {
     video="/videos/sardou-teaser.mp4", poster="poster.jpg",
     grandes=[], vignettes=[], credit="",
     final_titre="Générations Connemara passe près de chez vous",
-    final_texte="35 représentations de janvier à avril 2028, d'Évry à Biarritz, et Genève.",
+    final_texte="34 représentations de janvier à avril 2028, d'Évry à Biarritz, et Genève.",
  ),
  "jungle-book": dict(
     titre="Le Livre de la Jungle le Musical", t1="Le Livre de la Jungle", t2="le Musical", cat="Spectacle familial",
