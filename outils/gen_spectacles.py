@@ -30,17 +30,15 @@ SPECTACLES = {
  "grease": dict(
     titre="Grease Is The Word", t1="Grease", t2="Is The Word", cat="Comédie musicale",
     seo_title="Grease Is The Word : le spectacle Grease en tournée | Sarah Prod",
-    seo_desc="Grease Is The Word, la comédie musicale rock'n'roll des années 50 avec les chansons culte du film. Dates de la tournée en France et en Belgique, billets en ligne.",
+    seo_desc="Grease Is The Word, la comédie musicale rock'n'roll des années 50 avec les chansons culte du film. Dates de la tournée en France, billets en ligne.",
     accroche="Replongez dans l'univers électrisant des années 50 ! Rock'n'roll, romance et rébellion se mêlent dans ce spectacle culte qui fait vibrer toutes les générations.",
-    infos=[("4", "dates"), ("NOVEMBRE", "2026"), ("2", "pays : France et Belgique")],
+    infos=[("2", "dates"), ("NOVEMBRE", "2026"), ("1", "pays : France")],
     texte=["Replongez dans l'univers électrisant des années 50 !",
            "Rock'n'roll, romance et rébellion se mêlent dans ce spectacle culte qui fait vibrer toutes les générations.",
            "Des chorégraphies endiablées, des tubes inoubliables et une énergie contagieuse."],
-    fiche=[("Genre", "Comédie musicale"), ("Tournée", "Novembre 2026"), ("Pays", "France, Belgique"),
+    fiche=[("Genre", "Comédie musicale"), ("Tournée", "Novembre 2026"), ("Pays", "France"),
            ("Durée", AC), ("Distribution", AC), ("Tarifs", AC)],
-    dates=[('13/11/26', 'Liège', 'Le Forum', 'Belgique'),
-           ('14/11/26', 'Mons', 'Théâtre Royal', 'Belgique'),
-           ('27/11/26', 'Saint-Quentin', 'Le Splendid', 'France'),
+    dates=[('27/11/26', 'Saint-Quentin', 'Le Splendid', 'France'),
            ('28/11/26', 'Compiègne', 'Le Tigre', 'France')],
     fond="fond.jpg", fond_pos="center 55%",
     video="/videos/grease-teaser.mp4", poster="photo-10.jpg",
@@ -49,7 +47,7 @@ SPECTACLES = {
     vignettes=list(range(1, 8)),
     credit="Certaines photos : crédit Bureau France pour La République des Pyrénées.",
     final_titre="Grease passe près de chez vous",
-    final_texte="Quatre soirs en novembre 2026, à Liège, Mons, Saint-Quentin et Compiègne.",
+    final_texte="Deux soirs en novembre 2026, à Saint-Quentin et Compiègne.",
  ),
  "flashdance": dict(
     titre="Flashdance The Musical", t1="Flashdance", t2="The Musical", cat="Comédie musicale",
@@ -357,8 +355,6 @@ FONTS = '<link rel="preload" href="/fonts/antonio-latin-700-normal.woff2" as="fo
 import csv, json as _json, re as _re
 LIENS = {
  # Liens d'achat directs par date (sites de vente officiels). Aucune date ne renvoie vers Weezevent.
- ("grease","Liège"):"https://go.utick.be/?pos=LEFORUM&s=C491F317-304E-7626-CB64-C1ED8CD8FC26",
- ("grease","Mons"):"https://www.ticketmaster.be/event/grease-is-the-word-billets/611530393?language=fr-be",
  ("grease","Saint-Quentin"):"https://www.fnacspectacles.com/event/grease-is-the-word-le-splendid-st-quentin-20180705/",
  ("grease","Compiègne"):"https://nuitsdartistes.trium.fr/fr/t/-/event/61019",
  # Flashdance : page Ticketmaster de chaque date (relevé du 30/11/2026)
