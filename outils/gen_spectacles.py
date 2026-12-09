@@ -133,7 +133,7 @@ SPECTACLES = {
            ('06/02/27', 'Sanary-sur-Mer', 'Galli', ''),
            ('20/03/27', 'Péronne', 'Espace Mac Orlan', ''),
            ('21/03/27', 'Compiègne', 'Le Tigre', ''),
-           ('02/04/27', 'Bordeaux', '', ''),
+           ('02/04/27', 'Bordeaux', 'Casino Barrière', ''),
            ('03/04/27', 'Saint-Grégoire', 'EMC2', ''),
            ('08/04/27', 'Châteauneuf-sur-Isère', 'O Lac', ''),
            ('16/04/27', 'Beauvais', 'Elispace', ''),
