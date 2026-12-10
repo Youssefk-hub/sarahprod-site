@@ -5,7 +5,8 @@
   var CONFIG = {
     ga4: "G-8DJ7SY39JZ",      // identifiant Google Analytics (propriété suivie par Youssef)
     ga4Ancien: "G-EVM16W30VM", // ancienne propriété, gardée en parallèle pour ne pas couper son historique
-    pixelMeta: "1121838207525708",  // identifiant du pixel Meta
+    pixelMeta: "1121838207525708",  // identifiant du pixel Meta (portfolio Flash dance)
+    pixelMetaSarahProd: "1411203887777463", // pixel du compte pub Sarah Prod : reçoit les mêmes visites et clics billetterie
     gtm: "GTM-WSRC2LNP"             // conteneur Google Tag Manager (chargé seulement après accord)
   };
   var CLE = "sp-cookies", DUREE = 182 * 24 * 3600 * 1000;
@@ -28,7 +29,7 @@
     }
     if (CONFIG.pixelMeta) {
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      fbq("init", CONFIG.pixelMeta); fbq("track", "PageView");
+      fbq("init", CONFIG.pixelMeta); if (CONFIG.pixelMetaSarahProd) fbq("init", CONFIG.pixelMetaSarahProd); fbq("track", "PageView");
     }
   }
 
