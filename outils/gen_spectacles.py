@@ -697,7 +697,7 @@ def page(slug, s, existants):
                   '<input id="filtre" type="search" placeholder="Ex. Lyon, Nantes, Paris…" autocomplete="off"></label>\n'
                   '    <p class="vide" id="vide" hidden>Pas de date dans cette ville pour l\'instant.</p>\n')
     n = len(s["dates"])
-    plus_btn = (f'    <button class="voir-plus" id="voir-plus" type="button" data-n="{n - 10}">Voir les {n - 10} autres dates</button>\n') if n > 10 else ""
+    plus_btn = (f'    <button class="voir-plus" id="voir-plus" type="button" data-n="{n - 10}">Voir les {str(n - 10) + ' ' if n - 10 > 1 else ''}autres dates</button>\n') if n > 10 else ""
     prix_html = (f'        <p class="prix">Places à partir de <b>{E(s["prix"])}\u00a0€</b></p>\n') if s.get("prix") and not s.get("bientot") else ""
     infos = "".join((f'<span><b>{E(a)}</b><i class="an">{E(b)}</i></span>' if _re.fullmatch(r"\d{4}", b) else f'<span><b>{E(a)}</b>{E(b)}</span>') for a, b in s["infos"])
     texte = "".join(f"<p>{E(p)}</p>" for p in s["texte"])
@@ -917,7 +917,7 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
   let ouvert=!btn;
   const majMois=()=>mois.forEach(m=>{{let x=m.nextElementSibling,vis=false;while(x&&!x.classList.contains('mois')){{if(!x.hidden)vis=true;x=x.nextElementSibling;}}m.hidden=!vis;}});
   const sync=()=>rows.forEach(d=>{{const p=d.nextElementSibling;if(p&&p.classList.contains('plan'))p.hidden=d.hidden;}});
-  const replier=()=>{{rows.forEach((d,i)=>{{d.hidden=!ouvert&&i>=10;}});sync();majMois();if(btn){{btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+btn.dataset.n+' autres dates';}}}};
+  const replier=()=>{{rows.forEach((d,i)=>{{d.hidden=!ouvert&&i>=10;}});sync();majMois();if(btn){{btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+(+btn.dataset.n>1?btn.dataset.n+' ':'')+'autres dates';}}}};
   if(btn){{btn.addEventListener('click',()=>{{ouvert=!ouvert;replier();if(!ouvert)document.getElementById('dates').scrollIntoView({{behavior:'smooth'}});}});}}
   replier();
   const f=document.getElementById('filtre');

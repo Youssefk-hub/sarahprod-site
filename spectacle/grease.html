@@ -93,7 +93,7 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
       <div class="plan" data-q="L&#x27;Agora, Évry"><button type="button" class="plan-btn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Plan de la salle</button><div class="volet" hidden></div></div>
       <a class="d" href="https://www.ticketmaster.fr/fr/resultat?ipSearch=grease" target="_blank" rel="noopener" data-ville="Hyères"><div class="jour">21<span>dimanche</span></div><div class="lieu">Hyères</div><div class="pays">France</div><span class="acheter">Acheter un billet</span></a>
     </div>
-    <button class="voir-plus" id="voir-plus" type="button" data-n="1">Voir les 1 autres dates</button>
+    <button class="voir-plus" id="voir-plus" type="button" data-n="1">Voir les autres dates</button>
   </div>
 </section>
 
@@ -184,7 +184,7 @@ function secours(c1,c2){c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns=
   let ouvert=!btn;
   const majMois=()=>mois.forEach(m=>{let x=m.nextElementSibling,vis=false;while(x&&!x.classList.contains('mois')){if(!x.hidden)vis=true;x=x.nextElementSibling;}m.hidden=!vis;});
   const sync=()=>rows.forEach(d=>{const p=d.nextElementSibling;if(p&&p.classList.contains('plan'))p.hidden=d.hidden;});
-  const replier=()=>{rows.forEach((d,i)=>{d.hidden=!ouvert&&i>=10;});sync();majMois();if(btn){btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+btn.dataset.n+' autres dates';}};
+  const replier=()=>{rows.forEach((d,i)=>{d.hidden=!ouvert&&i>=10;});sync();majMois();if(btn){btn.innerHTML=ouvert?'Voir moins de dates':'Voir les '+(+btn.dataset.n>1?btn.dataset.n+' ':'')+'autres dates';}};
   if(btn){btn.addEventListener('click',()=>{ouvert=!ouvert;replier();if(!ouvert)document.getElementById('dates').scrollIntoView({behavior:'smooth'});});}
   replier();
   const f=document.getElementById('filtre');
