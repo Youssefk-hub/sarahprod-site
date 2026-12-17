@@ -71,10 +71,11 @@ ARTICLES = [
    ("img", "/images/flashdance/photo-07.jpg", "La troupe danse dans une lumière rose et violette", "Le final dans les lumières roses."),
   ],
   cta=dict(titre="Choisissez votre ville", texte="32 représentations de janvier à avril 2027, dans toute la France.",
-           bouton="Voir toutes les dates", lien="/spectacle/flashdance#dates", insta=None, insta_nom=None),
+           bouton="Voir toutes les dates", lien="/spectacle/flashdance#dates", insta="https://www.instagram.com/flashdance_the_musical/", insta_nom="@flashdance_the_musical"),
   credit="Photos : Flashdance The Musical, issues de la page du spectacle sur sarahprod.com.",
   sources=[("Page du spectacle sur sarahprod.com, dates, troupe, mise en scène et tarifs", SITE + "/spectacle/flashdance"),
-           ("Billetterie officielle Ticketmaster, Évry le 29 janvier 2027", TM + "657565")],
+           ("Billetterie officielle Ticketmaster, Évry le 29 janvier 2027", TM + "657565"),
+           ("Compte Instagram officiel du spectacle", "https://www.instagram.com/flashdance_the_musical/")],
  ),
 ]
 
