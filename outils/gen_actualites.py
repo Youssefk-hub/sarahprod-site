@@ -25,10 +25,10 @@ ARTICLES = [
   titre="Le Livre de la Jungle : la troupe en répétition avant l'Apollo Théâtre",
   seo_title="Le Livre de la Jungle le Musical : les répétitions avant l'Apollo Théâtre | Sarah Prod",
   seo_desc="Baloo, Kaa et toute la troupe en répétition avant les 18 séances à 14h à l'Apollo Théâtre, à Paris, du 19 décembre 2026 au 21 février 2027.",
-  tag="Coulisses", chapo="Avant le lever de rideau du 19 décembre à l'Apollo Théâtre, la troupe du Livre de la Jungle le Musical répète. Baloo a déjà son costume, Kaa s'enroule autour des épaules, et les sauts partent dans tous les sens.",
+  tag="Coulisses", chapo="Le 19 décembre, Le Livre de la Jungle le Musical ouvre ses 18 séances à l'Apollo Théâtre, à Paris. En attendant, la troupe répète : voici les premières photos.",
   image="/images/actualites/ldj-repetition-danse.jpg",
   corps=[
-   ("p", "En salle de répétition, sans décor ni lumières, tout repose sur le corps et le rythme. Les photos partagées par le compte Instagram du spectacle montrent ce travail : les scènes de groupe se calent au millimètre, les marionnettes et les costumes entrent en jeu, et chaque saut se répète jusqu'à tomber juste."),
+   ("p", "Ces photos ont été prises en salle de répétition, avant l'arrivée à l'Apollo Théâtre. On y voit Baloo déjà en costume, Kaa le serpent et les scènes de groupe."),
    ("img", "/images/actualites/ldj-repetition-baloo.jpg", "Une comédienne et Baloo en costume, mains sur les yeux, en salle de répétition", "Baloo est déjà en costume."),
    ("h2", "Ce qui attend les familles"),
    ("p", "L'aventure magique de Mowgli prend vie dans un spectacle féerique pour toute la famille : décors luxuriants, costumes et mise en scène transportent petits et grands au cœur de la jungle. L'âge conseillé est de 6 à 12 ans, tout public."),
