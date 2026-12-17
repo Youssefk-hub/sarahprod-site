@@ -62,7 +62,29 @@
     if (window.gtag) gtag("event", "clic_billetterie", { spectacle: spectacle, ville: ville, billetterie: site, transport_type: "beacon" });
     if (window.fbq) fbq("track", "InitiateCheckout", { content_name: spectacle, content_category: ville });
     if (CONFIG.gtm && window.dataLayer && !interne) dataLayer.push({ event: "clic_billetterie", spectacle: spectacle, ville: ville, billetterie: site });
+    /* Vercel Web Analytics : sans cookie, donc compté même si le bandeau est refusé ou ignoré. */
+    if (window.va && !interne) {
+      var slug = function (t) { return (t || "inconnu").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "inconnu"; };
+      var chemin = "/clic-billetterie/" + slug(spectacle) + "/" + slug(ville) + "/" + slug(source);
+      va("event", { name: "clic_billetterie", data: { spectacle: spectacle, ville: ville, source: source, billetterie: site } });
+      va("pageview", { route: "/clic-billetterie/[spectacle]/[ville]/[source]", path: chemin });
+    }
   }, true);
+
+  /* Vercel Web Analytics (sans cookie, aucune donnée personnelle) : chargé pour tous les visiteurs, sauf l'équipe en mode interne.
+     Source de la visite (utm_source) gardée le temps de la session pour l'attribuer au clic billetterie. */
+  var source = "direct";
+  try {
+    var u = new URLSearchParams(location.search).get("utm_source");
+    if (u) sessionStorage.setItem("sp-source", u);
+    source = sessionStorage.getItem("sp-source") || (document.referrer && document.referrer.indexOf(location.hostname) < 0 ? "referent" : "direct");
+  } catch (e) {}
+  (function () {
+    var interneVa = false; try { interneVa = localStorage.getItem("sp-interne") === "1"; } catch (e) {}
+    if (interneVa) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var sc = document.createElement("script"); sc.defer = true; sc.src = "/_vercel/insights/script.js"; document.head.appendChild(sc);
+  })();
 
   window.spCookies = { ouvrir: function () { if (actif) bandeau(); else location.href = "/confidentialite#cookies"; } };
 
