@@ -209,7 +209,7 @@ SPECTACLES = {
     fiche=[("Genre", "Spectacle familial"), ("Lieu", "Apollo Théâtre, 18 rue du Faubourg du Temple, Paris 11e"),
            ("Dates", "18 séances du 19 décembre 2026 au 21 février 2027 : vacances de Noël (19 décembre au 2 janvier) et février (6 au 21 février)"), ("Horaire", "14h00"),
            ("Tournée", "6 dates du 31 octobre au 21 novembre 2027 : Barbières, Hem, Péronne, Valenciennes, Évry et Hyères"),
-           ("Durée", AC), ("Âge conseillé", "Enfants de 6 à 12 ans, tout public"), ("Tarifs", AC)],
+           ("Durée", AC), ("Tarifs", AC)],
     dates=[('19/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('22/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('23/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('24/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('26/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('28/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('29/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('30/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/12/26', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('02/01/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('06/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('07/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('08/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('13/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('14/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('15/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('20/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('21/02/27', 'Paris', 'Apollo Théâtre · 14h00', 'France'), ('31/10/27', 'Barbières', ' · 14h00', 'France'), ('06/11/27', 'Hem', ' · 14h00', 'France'), ('07/11/27', 'Péronne', 'Espace Mac Orlan · 14h00', 'France'), ('13/11/27', 'Valenciennes', 'Cité des Congrès Watteau · 14h00', 'France'), ('14/11/27', 'Évry', "L'Agora · 14h00", 'France'), ('21/11/27', 'Hyères', ' · 14h00', 'France')],
     periode=("2026-12-19", "2027-02-21", "18 rue du Faubourg du Temple", "75011"),
     salle_unique=("Apollo Théâtre", "Paris", "https://www.billetreduc.com/v2/purchasetunnel#/ShowSelection?eventId=406893"),
@@ -233,7 +233,7 @@ SPECTACLES = {
            "Toutes les jeunes filles du village se voient déjà sur le trône sauf Cendrillon mais c'est sans compter sur la Fée Toctoc qui veille sur elle.",
            "Ira-t-elle au bal ? Rencontrera-t-elle le Prince ? Sera-t-elle rentrée avant minuit ? La citrouille se transformera-t-elle en carrosse ?",
            "Un spectacle haut en couleurs doté de magnifiques costumes et qui fera rêver toutes les générations. Un grand saut dans l'univers des contes de fées."],
-    fiche=[("Genre", "Spectacle familial"), ("Tournée", "Bientôt annoncée"), ("Durée", AC), ("Âge conseillé", AC), ("Tarifs", AC)],
+    fiche=[("Genre", "Spectacle familial"), ("Tournée", "Bientôt annoncée"), ("Durée", AC), ("Tarifs", AC)],
     dates=[], bientot=True,
     fond="photo-01.jpg", fond_pos="45% 35%", h1_size="clamp(52px,7.6vw,120px)",
     video=None, poster=None,
@@ -254,7 +254,7 @@ SPECTACLES = {
            "MASTABAR tend un piège à ALADIN afin de récupérer la lampe magique qui lui permettra d'atteindre son but. Dans la grotte magique, le jeune homme trouve la lampe et, en frottant celle-ci par hasard, délivre le puissant génie AL, qui l'aidera par la suite à conquérir la belle SHÉHÉRAZADE, fille unique du sultan, et à vaincre les desseins maléfiques du diabolique vizir.",
            "« ALADIN » est une comédie musicale transportant toute la famille, grands comme petits, dans un monde de rêve et de magie… Cette merveilleuse histoire prend vie grâce aux artistes, parés de magnifiques costumes alliant sublimes chorégraphies et envoûtantes chansons."],
     fiche=[("Genre", "Comédie musicale familiale"), ("Tournée", "Bientôt annoncée"), ("Paroles et musique", "Bernard Poli"),
-           ("Mise en scène et chorégraphies", "Jeanne Deschaux"), ("Effets spéciaux", "Dani Lary"), ("Durée", AC), ("Âge conseillé", AC)],
+           ("Mise en scène et chorégraphies", "Jeanne Deschaux"), ("Effets spéciaux", "Dani Lary"), ("Durée", AC)],
     dates=[], bientot=True,
     fond="photo-06.jpg", fond_pos="50% 50%", h1_size="clamp(52px,7.6vw,120px)",
     video=None, youtube="ur0AUEj7Ugo", poster="photo-04.jpg",
@@ -277,7 +277,7 @@ SPECTACLES = {
            "Une comédie musicale, jeune, moderne aux sonorités des plus grands spectacles. 12 artistes survitaminés qui feront danser et chanter sur une musique exceptionnelle."],
     fiche=[("Genre", "Comédie musicale familiale"), ("Sur scène", "12 artistes"), ("Musique", "Bernard Poli"),
            ("Livret et paroles", "Serge Tapierman"), ("Mise en scène et chorégraphies", "Jeanne Deschaux"),
-           ("Orchestrations", "Bernard Poli et Gilles Simonet"), ("Durée", AC), ("Âge conseillé", AC)],
+           ("Orchestrations", "Bernard Poli et Gilles Simonet"), ("Durée", AC)],
     dates=[], bientot=True,
     fond="photo-01.jpg", fond_pos="40% 40%", h1_size="clamp(48px,6.4vw,98px)",
     video=None, youtube="pUkRE1CeOkE", poster="photo-02.jpg",
@@ -301,7 +301,7 @@ SPECTACLES = {
            "Créé en décembre 2009 à l'Amphithéâtre de Lyon et au Zénith de Saint-Étienne, puis joué au théâtre de l'Alhambra à Paris d'octobre 2012 à mars 2013, ce classique intemporel repart aujourd'hui en tournée avec Sarah Prod."],
     fiche=[("Genre", "Comédie musicale familiale"), ("Musique et paroles", "Bernard Poli"), ("Mise en scène et chorégraphies", "Jeanne Deschaux"),
            ("Direction vocale", "Pierre-Yves Duchesne"), ("Costumes", "Edith Vesperini"), ("Décors", "Ludovic Layeux"),
-           ("Durée", AC), ("Âge conseillé", AC)],
+           ("Durée", AC)],
     dates=[], bientot=True,
     fond="photo-08.jpg", fond_pos="50% 60%", h1_size="clamp(48px,6.4vw,98px)",
     video="/videos/pinocchio-teaser.mp4", poster="photo-07.jpg",
@@ -820,6 +820,7 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
       <nav class="menu" aria-label="Navigation principale">
         <a href="/#spectacles" aria-current="page">Spectacles</a>
         <a href="/#dates">Dates</a>
+        <a href="/actualites">Actualités</a>
         <a href="/qui-sommes-nous">Qui sommes-nous</a>
         <a href="/contact">Contact</a>
         <a class="pro" href="/programmateurs">Programmateurs</a>
@@ -899,7 +900,7 @@ function secours(c1,c2){{c1=c1||'#3A23A6';c2=c2||'#5B3CD5';const svg=`<svg xmlns
 <footer class="g">
   <div class="c">
     <img src="/images/commun/logo-clair.png" alt="Sarah Prod">
-    <nav aria-label="Pied de page"><a href="/#spectacles">Spectacles</a><a href="/#dates">Dates</a><a href="/programmateurs">Programmateurs</a><a href="/#historique">Notre historique</a><a href="/qui-sommes-nous">Qui sommes-nous</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></nav>
+    <nav aria-label="Pied de page"><a href="/#spectacles">Spectacles</a><a href="/#dates">Dates</a><a href="/actualites">Actualités</a><a href="/programmateurs">Programmateurs</a><a href="/#historique">Notre historique</a><a href="/qui-sommes-nous">Qui sommes-nous</a><a href="/contact">Contact</a><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></nav>
   </div>
 </footer>
 
