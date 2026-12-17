@@ -1,9 +1,9 @@
 /* Rubrique Actualités : liste et articles */
 .page-hero{padding-bottom:clamp(40px,6vw,80px);background:radial-gradient(120% 90% at 85% 0%,rgba(91,60,213,.45),transparent 60%),var(--nuit)}
-.page-hero h1{font-family:var(--f-affiche);font-weight:900;text-transform:uppercase;font-size:min(clamp(48px,12vw,140px),calc((100vw - 40px) / 7));line-height:.88;margin:26px 0 0}
-.page-hero h1 span{display:block;color:var(--etoile);margin-top:.12em;font-size:.42em;line-height:1}
+.page-hero h1{font-family:var(--f-affiche);font-weight:900;text-transform:uppercase;font-size:min(clamp(48px,12vw,140px),calc((100vw - 40px) / 7));line-height:.95;margin:26px 0 0}
+.page-hero h1 span{display:block;color:var(--etoile);margin-top:.2em;font-size:.42em;line-height:1}
 .page-hero .chapo{max-width:760px;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:rgba(255,255,255,.88);margin:24px 0 0}
-.page-hero h1.art-titre{font-size:clamp(36px,6vw,76px);line-height:.95;max-width:18ch;margin-top:14px}
+.page-hero h1.art-titre{font-size:clamp(36px,6vw,76px);line-height:1.28;max-width:20ch;margin-top:14px}
 .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 0;font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 .kicker>span{background:var(--etoile);color:var(--nuit);padding:4px 9px}
 .kicker a{color:var(--lilas)}
@@ -15,7 +15,7 @@
 .art .une img{display:block;width:100%;height:auto;max-height:640px;object-fit:cover}
 .art-corps{max-width:720px;margin:0 auto;padding-top:clamp(28px,4vw,48px);font-size:18.5px;line-height:1.65}
 .art-corps p{margin:0 0 20px}
-.art-corps h2{font-family:var(--f-affiche);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:.98;margin:44px 0 16px}
+.art-corps h2{font-family:var(--f-affiche);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:1.25;margin:44px 0 16px}
 .art-corps figure{margin:32px 0}
 .art-corps figure img{display:block;width:100%;height:auto}
 .art-corps figcaption{font-size:14px;color:var(--gris);margin-top:8px;border-left:3px solid var(--violet);padding-left:10px}
@@ -52,7 +52,7 @@
 .carte{display:flex;flex-direction:column;gap:10px}
 .carte img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .carte .kicker{margin:6px 0 0}
-.carte b{font-family:var(--f-affiche);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.carte b{font-family:var(--f-affiche);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.25}
 .carte time{font-size:14px;color:rgba(255,255,255,.6)}
 .carte:hover b{color:var(--etoile)}
 
