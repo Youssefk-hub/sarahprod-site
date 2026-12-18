@@ -463,6 +463,15 @@ def lien_de(slug, ville, salle=None):
     if slug == "jungle-book" and ville != "Paris":
         return ""  # le lien général de ce spectacle est celui de l'Apollo : pas pour les villes de la tournée
     return LIENS.get((slug, ville, salle)) or LIENS.get((slug, ville)) or BILLETTERIE.get(slug, "")
+# Offre affichée à côté du bouton d'achat : uniquement si elle est visible sur la billetterie officielle.
+# (spectacle, ville) -> (texte, première date incluse AAAAMMJJ, dernière date incluse AAAAMMJJ)
+# Livre de la Jungle : BilletRéduc affiche « À partir de 14,75 € » au lieu de 29,50 € (-50 %), vérifié le 18/12/2026, appliqué aux séances de Noël.
+OFFRES = {("jungle-book", "Paris"): ("-50 % · dès 14,75 €", "20261219", "20270102")}
+def offre_de(slug, ville, d):
+    o = OFFRES.get((slug, ville))
+    if not o: return ""
+    j, m, a = d.split("/"); k = "20" + a + m + j
+    return o[0] if o[1] <= k <= o[2] else ""
 MOIS_NUM = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}
 CSV_INFO = {}
 try:
@@ -672,12 +681,14 @@ def _rows(slug, s, liste, plans):
         salle_html = f"<small>{E(salle.lstrip(' ·'))}</small>" if salle else ""
         _n = note_de(slug, ville)
         note_html = f' <span class="bientot" style="font-size:.7em;font-weight:400;opacity:.85;white-space:nowrap">({E(_n)})</span>' if _n else ""
-        debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}">'
+        _o = offre_de(slug, ville, d) if lien else ""
+        debut = (f'      <a class="d" href="{E(lien)}" target="_blank" rel="noopener"' if lien else '      <div class="d sans-lien"') + f' data-ville="{E(ville)}"' + (f' data-offre="{E(_o)}"' if _o else '') + '>'
+        offre_html = f'<span class="offre">{E(_o)}</span>' if _o else ""
         fin = '<span class="acheter">Acheter un billet</span></a>' if lien else '<span class="acheter attente">Billetterie bientôt ouverte</span></div>'
         if nom_salle and plans:
             debut = debut.replace('class="d', 'class="d a-plan', 1)
         lignes.append(debut + f'<div class="jour">{j}<span>{JOURS[_dt.date(int(a), int(mnum), int(j)).weekday()]}</span></div>'
-                      f'<div class="lieu">{E(ville)}{note_html}{salle_html}</div><div class="pays">{E(pays)}</div>' + fin)
+                      f'<div class="lieu">{E(ville)}{note_html}{salle_html}</div><div class="pays">{offre_html or E(pays)}</div>' + fin)
         if nom_salle and plans:
             lignes.append(plan_html(salle.split(" · ")[0] + ", " + ville))
     return "\n".join(lignes)

@@ -38,7 +38,8 @@
     var a = document.createElement('a'); a.id = 'sp-cible'; a.href = r.href; a.target = '_blank'; a.rel = 'noopener';
     var s = location.pathname.match(/\/spectacle\/([^\/?#.]+)/);
     if (s) a.setAttribute('data-s', s[1]); a.setAttribute('data-ville', r.getAttribute('data-ville'));
-    a.innerHTML = '<b>' + r.getAttribute('data-ville') + ' · ' + j + ' ' + m + '</b><span>Acheter un billet →</span>';
+    var of = r.getAttribute('data-offre');
+    a.innerHTML = '<b>' + r.getAttribute('data-ville') + ' · ' + j + ' ' + m + (of ? '<small style="display:block;font:800 14px/1.3 \'Source Sans 3\',system-ui,sans-serif;text-transform:none;margin-top:3px">' + of + '</small>' : '') + '</b><span>Acheter un billet →</span>';
     document.body.appendChild(a);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
