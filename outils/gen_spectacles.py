@@ -127,7 +127,7 @@ SPECTACLES = {
            "Pendant le spectacle plusieurs passages permettront une interaction avec le public ou celui-ci sera invité à chanter et danser avec la troupe. Un véritable show sur scène et en salle.",
            "Dirty Dancing Le Tribute Concert, une soirée exceptionnelle à ne pas rater. Un classique pour toutes les générations."],
     fiche=[("Genre", "Concert hommage"), ("Tournée", "Janvier à avril 2027"), ("Pays", "France"),
-           ("Sur scène", "Band, chanteurs, choristes et danseurs en live"), ("Durée", "1h30"), ("Tarifs", "Melun : 49 € (45 € avec la carte E.Leclerc) · Sanary-sur-Mer : 49,20 € · hors frais de service, autres dates : voir la billetterie")],
+           ("Sur scène", "Band, chanteurs, choristes et danseurs en live"), ("Durée", "1h30"), ("Tarifs", "Selon la date et la catégorie, hors frais : le prix de chaque date est indiqué dans la liste")],
     dates=[('30/01/27', 'Melun', "L'Escale", ''),
            ('06/02/27', 'Sanary-sur-Mer', 'Galli', ''),
            ('20/03/27', 'Péronne', 'Espace Mac Orlan', ''),
@@ -397,16 +397,16 @@ LIENS = {
  ("flashdance","Annecy"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/643699",
  ("flashdance","Biarritz"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-the-musical-billet/idmanif/642370",
  ("flashdance","Le Touquet"):"https://www.ticketmaster.fr/fr/manifestation/flashdance-billet/idmanif/656209",
- # Dirty Dancing : page E.Leclerc Billetterie de chaque date
- ("dirty-dancing","Melun"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/655852",
- ("dirty-dancing","Sanary-sur-Mer"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/664595",
- ("dirty-dancing","Péronne"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657873",
- ("dirty-dancing","Compiègne"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657878",
- ("dirty-dancing","Saint-Grégoire"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/658633",
- ("dirty-dancing","Châteauneuf-sur-Isère"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/663024",
- ("dirty-dancing","Beauvais"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/656539",
- ("dirty-dancing","Arras"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657146",
- ("dirty-dancing","Lille"):"https://www.leclercbilletterie.com/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657143",
+ # Dirty Dancing : page Ticketmaster de chaque date (même numéro de manifestation que E.Leclerc)
+ ("dirty-dancing","Melun"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/655852",
+ ("dirty-dancing","Sanary-sur-Mer"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/664595",
+ ("dirty-dancing","Péronne"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657873",
+ ("dirty-dancing","Compiègne"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657878",
+ ("dirty-dancing","Saint-Grégoire"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/658633",
+ ("dirty-dancing","Châteauneuf-sur-Isère"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/663024",
+ ("dirty-dancing","Beauvais"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/656539",
+ ("dirty-dancing","Arras"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657146",
+ ("dirty-dancing","Lille"):"https://www.ticketmaster.fr/fr/manifestation/dirty-dancing-le-tribute-billet/idmanif/657143",
  # Générations Connemara : page France Billet de chaque date (Toulouse : une page par séance)
  ("sardou","Évry"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-les-arenes-de-grand-paris-sud-21989733/",
  ("sardou","Saint-Quentin"):"https://www.francebillet.com/event/generations-connemara-tribute-sardou-le-splendid-st-quentin-21924885/",
@@ -469,8 +469,17 @@ OFFRES = {("jungle-book", "Paris"): ("-50 % · dès 14,75 €", "20261219", "202
 # Prix affiché sur chaque ligne de date (gros chiffre + petite ligne), relevé sur la billetterie officielle.
 # Flashdance : 49 € sur Ticketmaster, appliqué à toutes les dates (consigne de Youssef du 22/12/2026).
 # Dirty Dancing : E.Leclerc Billetterie, relevé le 22/12/2026.
-PRIX_DATE = {("dirty-dancing", "Melun"): ("49\u00a0€", "45\u00a0€ carte E.Leclerc · hors frais"),
-             ("dirty-dancing", "Sanary-sur-Mer"): ("49,20\u00a0€", "hors frais")}
+PRIX_DATE = {  # Dirty Dancing : prix le plus bas encore en vente sur Ticketmaster, relevé le 22/12/2026
+    ("dirty-dancing", "Melun"): ("49\u00a0€", "hors frais"),
+    ("dirty-dancing", "Sanary-sur-Mer"): ("49,20\u00a0€", "hors frais"),
+    ("dirty-dancing", "Péronne"): ("dès 39\u00a0€", "hors frais"),
+    ("dirty-dancing", "Compiègne"): ("dès 39\u00a0€", "hors frais"),
+    ("dirty-dancing", "Saint-Grégoire"): ("49\u00a0€", "hors frais"),
+    ("dirty-dancing", "Châteauneuf-sur-Isère"): ("dès 62\u00a0€", "hors frais"),
+    ("dirty-dancing", "Beauvais"): ("dès 39\u00a0€", "hors frais"),
+    ("dirty-dancing", "Arras"): ("dès 39\u00a0€", "hors frais"),
+    ("dirty-dancing", "Lille"): ("dès 29\u00a0€", "hors frais"),
+}
 PRIX_SPECTACLE = {"flashdance": ("49\u00a0€", "hors frais")}
 def prix_de(slug, ville):
     return PRIX_DATE.get((slug, ville)) or PRIX_SPECTACLE.get(slug)
