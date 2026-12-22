@@ -466,9 +466,19 @@ def lien_de(slug, ville, salle=None):
 # (spectacle, ville) -> (texte, première date incluse AAAAMMJJ, dernière date incluse AAAAMMJJ)
 # Livre de la Jungle : BilletRéduc affiche « À partir de 14,75 € » au lieu de 29,50 € (-50 %), vérifié le 18/12/2026, appliqué aux séances de Noël.
 OFFRES = {("jungle-book", "Paris"): ("-50 % · dès 14,75 €", "20261219", "20270102")}
+# Prix le plus bas affiché par la billetterie officielle de chaque date (relevé à la main, ne rien deviner).
+# Flashdance : prix « à partir de » de la page Ticketmaster de la date, relevé le 22/12/2026.
+# Dirty Dancing : E.Leclerc Billetterie, relevé le 22/12/2026.
+PRIX_DATE = {("flashdance", v): f"Dès {p}\u00a0€" for v, p in [
+    ("Évry", "49"), ("Clermont-Ferrand", "35"), ("Toulon", "49"), ("Montpellier", "49"), ("Toulouse", "49,20"),
+    ("Montélimar", "49"), ("Mâcon", "35"), ("Bordeaux", "49"), ("Saint-Omer", "35"), ("Compiègne", "35"),
+    ("Rennes", "35"), ("Nantes", "49"), ("Orléans", "49"), ("Paris", "49"), ("Strasbourg", "49"),
+    ("Dunkerque", "35"), ("Amnéville", "49"), ("Brest", "35"), ("Mouilleron-le-Captif", "49"), ("Niort", "49")]}
+PRIX_DATE.update({("dirty-dancing", "Melun"): "49\u00a0€ · 45\u00a0€ carte E.Leclerc",
+                  ("dirty-dancing", "Sanary-sur-Mer"): "49,20\u00a0€"})
 def offre_de(slug, ville, d):
     o = OFFRES.get((slug, ville))
-    if not o: return ""
+    if not o: return PRIX_DATE.get((slug, ville), "")
     j, m, a = d.split("/"); k = "20" + a + m + j
     return o[0] if o[1] <= k <= o[2] else ""
 MOIS_NUM = {"janvier":1,"février":2,"mars":3,"avril":4,"mai":5,"juin":6,"juillet":7,"août":8,"septembre":9,"octobre":10,"novembre":11,"décembre":12}

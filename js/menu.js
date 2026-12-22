@@ -39,7 +39,7 @@
     var s = location.pathname.match(/\/spectacle\/([^\/?#.]+)/);
     if (s) a.setAttribute('data-s', s[1]); a.setAttribute('data-ville', r.getAttribute('data-ville'));
     var of = r.getAttribute('data-offre');
-    a.innerHTML = '<b>' + r.getAttribute('data-ville') + ' · ' + j + ' ' + m + (of ? '<small style="display:block;font:800 14px/1.3 \'Source Sans 3\',system-ui,sans-serif;text-transform:none;margin-top:3px">' + of + '</small>' : '') + '</b><span>Acheter un billet →</span>';
+    a.innerHTML = '<b>' + r.getAttribute('data-ville') + ' · ' + j + ' ' + m + (of ? '<small style="display:block;font:800 20px/1.2 \'Source Sans 3\',system-ui,sans-serif;text-transform:none;margin-top:4px;background:#0B0726;color:#FCDE02;padding:4px 8px;width:max-content;max-width:100%">' + of + '</small>' : '') + '</b><span>Acheter un billet →</span>';
     document.body.appendChild(a);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
