@@ -1,4 +1,4 @@
-import { flushSync } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import React, { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -166,6 +166,14 @@ function Nav({ go, page }: { go: (p: Page) => void; page: Page }) {
   useEffect(() => { const f = () => setBas(window.scrollY > 40); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f) }, [])
   const fond = () => { const v = !blanc; const bascule = () => { document.documentElement.classList.toggle('blanc', v); flushSync(() => setBlanc(v)) }; const d = document as Document & { startViewTransition?: (f: () => void) => unknown }; if (d.startViewTransition && !calme()) d.startViewTransition(bascule); else bascule(); try { localStorage.setItem('fond', v ? 'blanc' : 'noir') } catch { /* stockage indisponible */ } }
   const spec = page.p === 'spectacle' ? page.id : ''
+  /* menu plein écran sur téléphone */
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    if (!menu) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    document.body.style.overflow = 'hidden'; window.addEventListener('keydown', k)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k) }
+  }, [menu])
   const L: [string, Page, string][] = [['Spectacles', { p: 'accueil' }, 'accueil'], ['Programme', { p: 'programme' }, 'programme'], ['Actualités', { p: 'actus' }, 'actus'], ['À propos', { p: 'apropos' }, 'apropos'], ['Programmateurs', { p: 'pros' }, 'pros']]
   return (
     <header style={spec ? scene(spec) : undefined} className={`fixed inset-x-0 top-0 z-40 text-[rgb(var(--ink))] entete ${spec ? 'bg-[rgb(var(--bg))]' : bas ? 'bg-[rgb(var(--bg)/.92)] backdrop-blur-md' : ''} ${bas ? 'shadow-[0_1px_0_rgb(var(--ink)/.12)]' : ''}`}>
@@ -174,16 +182,36 @@ function Nav({ go, page }: { go: (p: Page) => void; page: Page }) {
         {spec && bas
           ? <button onClick={() => window.scrollTo({ top: 0, behavior: calme() ? 'auto' : 'smooth' })} className="apparait flex min-w-0 items-center gap-2 text-left text-[19px] font-semibold tracking-[-0.02em]"><Etoile spec={spec} /><span className="truncate">{NOM[spec]}</span></button>
           : <A to={{ p: 'accueil' }} className="flex items-center gap-2 whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em]"><Etoile spec={spec} />Sarah Prod</A>}
-        <nav aria-label="Navigation principale" className="flex items-center gap-4 text-[15px] md:gap-7">
+        <nav aria-label="Navigation principale" className="flex items-center gap-3 text-[15px] md:gap-7">
           <div className={`entete-liens flex items-center gap-5 md:gap-7 ${bas ? 'pointer-events-none -translate-y-1.5 opacity-0' : ''}`} aria-hidden={bas || undefined}>
             {L.map(([l, p, k]) => (
               <A to={p} key={l} tabIndex={bas ? -1 : 0}  aria-current={page.p === k ? 'page' : undefined} className="hidden underline-offset-[6px] hover:underline aria-[current=page]:underline md:block">{l}</A>
             ))}
-            <button tabIndex={bas ? -1 : 0} onClick={fond} className="whitespace-nowrap underline-offset-[6px] hover:underline">{blanc ? 'Fond noir' : 'Fond blanc'}</button>
+            <button tabIndex={bas ? -1 : 0} onClick={fond} className="hidden whitespace-nowrap underline-offset-[6px] hover:underline md:block">{blanc ? 'Fond noir' : 'Fond blanc'}</button>
           </div>
           <A to={{ p: 'programme' }} className={`appui shrink-0 whitespace-nowrap bg-[rgb(var(--ink))] px-4 py-2.5 text-[rgb(var(--bg))] hover:opacity-85 ${spec && bas ? 'hidden md:block' : ''}`}>Trouver une date</A>
+          <button onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="menu-tel" aria-label="Menu" className="appui -mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center md:hidden"><span aria-hidden="true" className="flex w-[22px] flex-col gap-[6px]"><span className="h-[2px] bg-current" /><span className="h-[2px] bg-current" /></span></button>
         </nav>
       </div>
+      {menu && createPortal(
+        <div style={spec ? scene(spec) : undefined} id="menu-tel" role="dialog" aria-modal="true" aria-label="Menu" className="apparait fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[rgb(var(--bg))] px-6 pb-10 pt-3.5 text-[rgb(var(--ink))] md:hidden">
+          <div className="flex items-center justify-between">
+            <A to={{ p: 'accueil' }} onClick={() => setMenu(false)} className="flex items-center gap-2 whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em]"><Etoile spec={spec} />Sarah Prod</A>
+            <button autoFocus onClick={() => setMenu(false)} className="appui -mr-2 h-11 px-2 text-[15px]">Fermer</button>
+          </div>
+          <nav aria-label="Menu" className="mt-12 flex flex-col">
+            {[...L, ['Contact', { p: 'contact' }, 'contact'] as [string, Page, string]].map(([l, p, k], i) => (
+              <A key={l} to={p} onClick={() => setMenu(false)} aria-current={page.p === k ? 'page' : undefined} style={{ animationDelay: `${i * 40}ms` }}
+                className="menu-l border-b border-[rgb(var(--ink)/.12)] py-4 text-[34px] font-[650] leading-none tracking-[-0.04em] aria-[current=page]:text-[rgb(var(--ink)/.55)]">{l}</A>
+            ))}
+          </nav>
+          <A to={{ p: 'programme' }} onClick={() => setMenu(false)} className={`${BTN} mt-10 self-start`}>Trouver une date</A>
+          <div className="mt-auto flex items-end justify-between gap-6 pt-12 text-[15px] text-[rgb(var(--ink)/.65)]">
+            <p><a href="mailto:info@sarahprod.com" className="underline underline-offset-4">info@sarahprod.com</a><br /><a href="tel:+33782130742" className="underline underline-offset-4">07 82 13 07 42</a></p>
+            <button onClick={fond} className="underline underline-offset-4">{blanc ? 'Fond noir' : 'Fond blanc'}</button>
+          </div>
+        </div>, document.body
+      )}
     </header>
   )
 }
@@ -219,16 +247,13 @@ function Accueil({ go }: { go: (p: Page) => void }) {
   return (
     <div ref={root}>
       <section className="relative overflow-hidden">
-        <div className="h-mur prog-mur pointer-events-none absolute bottom-0 right-0 top-[72px] hidden w-[46%] gap-3 md:flex" aria-hidden="true">
+        <div className="h-mur prog-mur pointer-events-none absolute bottom-0 right-0 top-[72px] flex w-[44%] gap-2 opacity-35 md:w-[46%] md:gap-3 md:opacity-100" aria-hidden="true">
           {[0, 1, 2].map((c) => {
             const tour = [...mur.slice(c * 3), ...mur.slice(0, c * 3)]
-            return <div key={c} className={`flex min-w-0 flex-1 flex-col gap-3 ${c === 1 ? 'monte' : 'descend'}`}>{[...tour, ...tour].map((id, i) => <img key={i} src={aff(id)} alt="" className="aspect-[2/3] w-full object-cover" />)}</div>
+            return <div key={c} className={`min-w-0 flex-1 flex-col gap-2 md:gap-3 ${c === 2 ? 'hidden md:flex' : 'flex'} ${c === 1 ? 'monte' : 'descend'}`}>{[...tour, ...tour].map((id, i) => <img key={i} src={aff(id)} alt="" className="aspect-[2/3] w-full object-cover" />)}</div>
           })}
         </div>
-        <div className="bande pointer-events-none mt-[72px] overflow-hidden md:hidden" aria-hidden="true">
-          <div className="bande-x flex w-max gap-2">{[...mur, ...mur].map((id, i) => <img key={i} src={aff(id)} alt="" className="h-40 w-auto" />)}</div>
-        </div>
-        <div className="relative mx-auto max-w-[1440px] px-6 pb-16 pt-8 md:min-h-[86svh] md:px-12 md:pt-36">
+        <div className="relative mx-auto max-w-[1440px] px-6 pb-16 pt-32 md:min-h-[86svh] md:px-12 md:pt-36">
           <div className="max-w-[720px]">
             <h1 className="h1 text-[clamp(48px,6.4vw,104px)] font-[650] leading-[.94] tracking-[-0.045em]">Comédies musicales en tournée<span className="mt-4 block text-[clamp(24px,2.6vw,40px)] font-semibold tracking-[-0.03em] text-[rgb(var(--ink)/.6)]">{TOUTES.length} dates dans {NB_VILLES} villes</span></h1>
             <div className="h-sub mt-10">

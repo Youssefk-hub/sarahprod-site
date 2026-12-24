@@ -71,7 +71,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid rgb(v
 @media (prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color!important}}
 .rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .prog-mur{mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
-@media (max-width:767px){.prog-mur{mask-image:linear-gradient(180deg,#000 40%,transparent)}}
+@media (max-width:767px){.prog-mur{mask-image:linear-gradient(90deg,transparent,#000 70%),linear-gradient(180deg,#000 45%,transparent)}}
 .descend{animation:mur-d 70s linear infinite}.monte{animation:mur-m 70s linear infinite}
 @keyframes mur-d{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @keyframes mur-m{from{transform:translateY(0)}to{transform:translateY(-50%)}}
@@ -123,3 +123,7 @@ html.blanc .h-mur img{filter:none}
 .art-corps .sources-t{font-weight:650;color:rgb(var(--ink))}
 .art-corps .sources ul{margin-top:.6em;list-style:disc;padding-left:1.2em;font-size:16px;line-height:1.7}
 @media (max-width:600px){.art-corps .billets a{grid-template-columns:minmax(0,1fr) auto}.art-corps .billets .j{grid-column:1/-1}}
+
+@keyframes menu-l{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.menu-l{animation:menu-l 360ms var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){.menu-l{animation:none}}
