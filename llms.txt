@@ -1,8 +1,8 @@
 # Sarah Prod (Sarah Productions)
 
-> Sarah Productions SAS produit et diffuse des comédies musicales, des concerts hommage et des spectacles familiaux en tournée en France, en Belgique et en Suisse. Billetterie : chaque date renvoie directement vers son site de vente officiel (Ticketmaster, E.Leclerc Billetterie, France Billet, Fnac Spectacles ou billetterie de la salle), depuis la page du spectacle.
+> Sarah Productions SAS produit et diffuse des comédies musicales, des concerts hommage et des spectacles familiaux en tournée en France et en Belgique. Billetterie : chaque date renvoie directement vers son site de vente officiel (Ticketmaster, E.Leclerc Billetterie, France Billet, Fnac Spectacles ou billetterie de la salle), depuis la page du spectacle.
 
-Contact : infosarahproductions@gmail.com · 07 82 13 07 42 · 21 bis rue du Simplon, 75018 Paris
+Contact : info@sarahprod.com · 07 82 13 07 42 · 21 bis rue du Simplon, 75018 Paris
 
 Version détaillée (toutes les représentations, salles, horaires et liens de billetterie) : https://sarahprod.com/llms-full.txt
 
@@ -13,7 +13,7 @@ Version détaillée (toutes les représentations, salles, horaires et liens de b
 - [Générations Connemara](https://sarahprod.com/spectacle/sardou) — Concert hommage. 34 dates à venir (13/01/28 au 29/04/28) : Amiens, Annecy, Avignon, Beauvais, Biarritz, Bordeaux, Caen, Châteauneuf-sur-Isère, Genève, Grenoble, Le Havre, Le Mans, Lille, Lyon, Montélimar, Mouilleron-le-Captif, Nantes, Nice, Niort, Orléans, Pau, Perpignan, Poitiers, Rennes, Roanne, Rouen, Saint-Brieuc, Saint-Quentin, Toulon, Toulouse, Tours, Troyes, Évry.
 - [Mama Mia ! Célébration ABBA](https://sarahprod.com/spectacle/mamma-mia) — Concert hommage. 10 dates à venir (01/04/28 au 29/04/28) : Arras, Châteauneuf-sur-Isère, Compiègne, Hem, Le Thor, Melun, Péronne, Sanary-sur-Mer, Valenciennes, Évry.
 - [Gitan(s) Le Musical](https://sarahprod.com/spectacle/gitans) — Comédie musicale. Dates à venir.
-- [Le Livre de la Jungle le Musical](https://sarahprod.com/spectacle/jungle-book) — Spectacle familial. 23 dates à venir (22/12/26 au 21/11/27) : Barbières, Hem, Hyères, Paris, Péronne, Valenciennes, Évry.
+- [Le Livre de la Jungle le Musical](https://sarahprod.com/spectacle/jungle-book) — Spectacle familial. 21 dates à venir (24/12/26 au 21/11/27) : Barbières, Hem, Hyères, Paris, Péronne, Valenciennes, Évry.
 - [Cendrillon Le Musical](https://sarahprod.com/spectacle/cendrillon) — Spectacle familial. Dates à venir.
 - [Aladin Le Musical](https://sarahprod.com/spectacle/aladin) — Spectacle familial. Dates à venir.
 - [La Petite Sirène le Musical](https://sarahprod.com/spectacle/petite-sirene) — Spectacle familial. Dates à venir.

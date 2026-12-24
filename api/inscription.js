@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
   if (pro) { // prévient Serge à chaque nouveau programmateur
     await brevo('/smtp/email', {
       sender: { name: 'Site Sarah Prod', email: 'infosarahproductions@gmail.com' },
-      to: [{ email: 'infosarahproductions@gmail.com' }],
+      to: [{ email: 'info@sarahprod.com' }],
       replyTo: { email },
       subject: `Nouveau programmateur : ${attributs.PRENOM || ''} ${attributs.NOM || ''}`.trim(),
       textContent: `${attributs.PRENOM || ''} ${attributs.NOM || ''}\n${email}\n\nIl a accédé aux fiches techniques et dossiers de presse sur sarahprod.com/programmateurs.`,

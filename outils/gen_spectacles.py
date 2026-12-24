@@ -1044,8 +1044,8 @@ _BILLET = ("Billetterie : chaque date renvoie directement vers son site de vente
            "(Ticketmaster, E.Leclerc Billetterie, France Billet, Fnac Spectacles ou billetterie de la salle), depuis la page du spectacle.")
 _TETE = ("# Sarah Prod (Sarah Productions)\n\n"
          "> Sarah Productions SAS produit et diffuse des comédies musicales, des concerts hommage et des spectacles familiaux "
-         "en tournée en France, en Belgique et en Suisse. " + _BILLET + "\n\n"
-         "Contact : infosarahproductions@gmail.com · 07 82 13 07 42 · 21 bis rue du Simplon, 75018 Paris\n")
+         "en tournée en France et en Belgique. " + _BILLET + "\n\n"
+         "Contact : info@sarahprod.com · 07 82 13 07 42 · 21 bis rue du Simplon, 75018 Paris\n")
 _PAGES = ("\n## Pages utiles\n- [Toutes les dates de tournée](https://sarahprod.com/#dates)\n- [Qui sommes-nous](https://sarahprod.com/qui-sommes-nous)\n"
           "- [Programmateurs : fiches techniques et dossiers de presse](https://sarahprod.com/programmateurs)\n- [Contact](https://sarahprod.com/contact)\n"
           "- [Mentions légales](https://sarahprod.com/mentions-legales)\n")
