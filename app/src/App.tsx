@@ -153,6 +153,13 @@ function Pixel({ src, className }: { src: string; className?: string }) {
   return <canvas ref={c} className={className} aria-hidden="true" />
 }
 
+/* logo : l'étoile Sarah Prod d'origine sur le site, aux couleurs du spectacle sur sa page */
+function Etoile({ spec }: { spec: string }) {
+  if (!spec) return <img src="/n/img/etoile.png" alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
+  const m = 'url(/n/img/etoile.png) center / contain no-repeat'
+  return <span aria-hidden="true" className="h-6 w-6 shrink-0 bg-[rgb(var(--acc))]" style={{ WebkitMask: m, mask: m }} />
+}
+
 function Nav({ go, page }: { go: (p: Page) => void; page: Page }) {
   const [blanc, setBlanc] = useState(() => document.documentElement.classList.contains('blanc'))
   const [bas, setBas] = useState(false)
@@ -165,8 +172,8 @@ function Nav({ go, page }: { go: (p: Page) => void; page: Page }) {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-3.5 md:px-12">
         {/* sur une page spectacle, une fois qu'on descend, le nom du spectacle remplace « Sarah Prod » : on sait toujours où on est */}
         {spec && bas
-          ? <button onClick={() => window.scrollTo({ top: 0, behavior: calme() ? 'auto' : 'smooth' })} className="apparait min-w-0 truncate text-left text-[19px] font-semibold tracking-[-0.02em]">{NOM[spec]}</button>
-          : <A to={{ p: 'accueil' }} className="whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em]">Sarah Prod</A>}
+          ? <button onClick={() => window.scrollTo({ top: 0, behavior: calme() ? 'auto' : 'smooth' })} className="apparait flex min-w-0 items-center gap-2 text-left text-[19px] font-semibold tracking-[-0.02em]"><Etoile spec={spec} /><span className="truncate">{NOM[spec]}</span></button>
+          : <A to={{ p: 'accueil' }} className="flex items-center gap-2 whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em]"><Etoile spec={spec} />Sarah Prod</A>}
         <nav aria-label="Navigation principale" className="flex items-center gap-4 text-[15px] md:gap-7">
           <div className={`entete-liens flex items-center gap-5 md:gap-7 ${bas ? 'pointer-events-none -translate-y-1.5 opacity-0' : ''}`} aria-hidden={bas || undefined}>
             {L.map(([l, p, k]) => (
