@@ -372,7 +372,8 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
             <p className="p-in text-[15px] text-[rgb(var(--ink)/.65)]">{s.genre}</p>
             <h3 className="p-in mt-1 text-[clamp(34px,4vw,60px)] font-[650] leading-[.95] tracking-[-0.04em]">{NOM[s.id]}</h3>
             {phrase && <p className="p-in mt-4 max-w-[58ch] text-[17px] leading-relaxed text-[rgb(var(--ink)/.8)]">{phrase}</p>}
-            <ul className="mt-6">
+            <p className="p-in mt-6 text-[18px] font-[650]">{[...new Set(s.dates.slice(0, 4).map((x) => x.iso.slice(0, 4)))].join(' et ')}</p>
+            <ul className="mt-1">
               {s.dates.slice(0, 4).map((d) => (
                 <li key={d.iso + d.ville} className="p-in"><A to={{ p: 'spectacle', id: s.id, ville: d.ville }} className="appui-l group grid w-full grid-cols-[4.6em_minmax(0,1fr)_auto] items-baseline gap-4 py-3 text-left">
                   <span className="whitespace-nowrap text-[15px] text-[rgb(var(--ink)/.6)]">{fmt(d.iso, { day: 'numeric', month: 'short' })}</span>
@@ -617,7 +618,7 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
             {s.dates.length > 0 ? <>
               <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                 <h2 className="text-[15px] font-normal text-[rgb(var(--ink)/.65)]">Dates et billets {NOM[id]} {[...new Set(s.dates.map((x) => x.iso.slice(0, 4)))].join('-')}</h2>
-                {mois.length > 1 && <div className="flex flex-wrap gap-x-4 gap-y-1 text-[15px]">{mois.map((m) => <button key={m} onClick={() => allerMois(m)} className="text-[rgb(var(--ink)/.70)] underline-offset-4 hover:text-[rgb(var(--ink))] hover:underline">{fmt(m + '-15', { month: 'short' })}</button>)}</div>}
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[15px]">{mois.map((m, j) => <span key={m} className="flex items-baseline gap-x-4">{(j === 0 || mois[j - 1].slice(0, 4) !== m.slice(0, 4)) && <span className="text-[18px] font-[650] text-[rgb(var(--ink))]">{m.slice(0, 4)}</span>}{mois.length > 1 && <button onClick={() => allerMois(m)} className="text-[rgb(var(--ink)/.70)] underline-offset-4 hover:text-[rgb(var(--ink))] hover:underline">{fmt(m + '-15', { month: 'short' })}</button>}</span>)}</div>
               </div>
               <div ref={rail} id="dates" className="rail -mx-6 mt-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-6 pb-3 md:mx-0 md:px-0" role="listbox" aria-label="Dates">
                 {s.dates.map((x, i) => {
