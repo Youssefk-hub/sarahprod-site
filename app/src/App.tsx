@@ -95,7 +95,7 @@ const prix = (id: string, d: D): Px | null => {
 const euros = (n: number) => (n % 1 ? n.toFixed(2).replace('.', ',') : String(n))
 const pxTxt = (p: Px | null) => (p ? `${p.des ? 'dès ' : ''}${euros(p.n)} €` : '')
 /* teasers écartés : Dirty Dancing (vidéo IA avec filigrane Hailuo, visages façon acteurs du film), Livre de la Jungle (annonce « vacances de Toussaint », périmée) */
-const VID: Record<string, string> = { flashdance: 'flashdance', grease: 'grease', 'mamma-mia': 'mamma-mia', sardou: 'sardou', gitans: 'gitans', pinocchio: 'pinocchio' }
+const VID: Record<string, string> = { 'jungle-book': 'jungle-book', flashdance: 'flashdance', grease: 'grease', 'mamma-mia': 'mamma-mia', sardou: 'sardou', gitans: 'gitans', pinocchio: 'pinocchio' }
 const courte = (iso: string) => fmt(iso, { weekday: 'short', day: 'numeric', month: 'short' })
 
 /* rideau : les trois coups au chargement, puis rideau entre les pages */
@@ -255,12 +255,12 @@ function Accueil({ go }: { go: (p: Page) => void }) {
             <h2 className={H2}>Prochains spectacles à l'affiche</h2>
             <p className="max-w-[36ch] text-[17px] text-[rgb(var(--ink)/.60)]">Ces spectacles restent dans le noir jusqu'à l'annonce de leurs dates.</p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-5">
+          <div className="mt-8 grid grid-cols-5 gap-2 md:mt-12 md:gap-6">
             {BIENTOT.map((s) => (
-              <A to={{ p: 'spectacle', id: s.id }} key={s.id}  className="reveal group text-left">
+              <A to={{ p: 'spectacle', id: s.id }} key={s.id}  className="reveal group min-w-0 text-left">
                 <div className="overflow-hidden"><img src={aff(s.id)} alt={`Affiche ${s.titre}`} loading="lazy" className="aspect-[2/3] w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" /></div>
-                <p className="mt-4 text-[17px] font-semibold">{NOM[s.id]}</p>
-                <p className="text-[15px] text-[rgb(var(--ink)/.55)]">{s.genre}</p>
+                <p className="mt-2 text-[12px] font-semibold leading-tight md:mt-4 md:text-[17px]">{NOM[s.id]}</p>
+                <p className="hidden text-[15px] text-[rgb(var(--ink)/.55)] md:block">{s.genre}</p>
               </A>
             ))}
           </div>
@@ -308,12 +308,12 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
         <h2 className={H2}>Nos spectacles en tournée</h2>
         <p className="text-[16px] text-[rgb(var(--ink)/.6)]">{EN_TOURNEE.length} spectacles, {TOUTES.length} dates</p>
       </div>
-      <div role="tablist" aria-label="Spectacles en tournée" onKeyDown={touche} className="rail -mx-6 mt-10 flex gap-2 overflow-x-auto px-6 md:mx-0 md:px-0">
+      <div role="tablist" aria-label="Spectacles en tournée" onKeyDown={touche} className="rail mt-8 grid grid-cols-3 gap-2 md:mt-10 md:flex md:overflow-x-auto">
         {EN_TOURNEE.map((x, i) => (
           <button key={x.id} ref={(el) => { onglets.current[i] = el }} role="tab" id={`ong-${x.id}`} aria-selected={i === k} aria-controls={`pan-${x.id}`} tabIndex={i === k ? 0 : -1} onClick={() => setK(i)}
-            style={scene(x.id)} className={`onglet appui-l flex shrink-0 items-center gap-3 py-2 pl-2 pr-5 text-left ${i === k ? 'bg-[rgb(var(--bg))] text-[rgb(var(--ink))]' : 'bg-[rgb(var(--ink)/.0)] text-current hover:bg-[rgb(var(--bg)/.12)]'}`}>
-            <img src={aff(x.id)} alt="" className="h-14 w-auto" />
-            <span><span className="block whitespace-nowrap text-[16px] font-semibold leading-tight">{NOM[x.id]}</span><span className={`block whitespace-nowrap text-[14px] ${i === k ? 'text-[rgb(var(--ink)/.65)]' : 'opacity-60'}`}>{x.dates.length} dates</span></span>
+            style={scene(x.id)} className={`onglet appui-l flex min-w-0 shrink-0 flex-col items-start gap-2 p-2 text-left md:flex-row md:items-center md:gap-3 md:py-2 md:pl-2 md:pr-5 ${i === k ? 'bg-[rgb(var(--bg))] text-[rgb(var(--ink))]' : 'bg-[rgb(var(--ink)/.0)] text-current hover:bg-[rgb(var(--bg)/.12)]'}`}>
+            <img src={aff(x.id)} alt="" className="h-16 w-auto md:h-14" />
+            <span className="min-w-0"><span className="block text-[13px] font-semibold leading-tight md:whitespace-nowrap md:text-[16px]">{NOM[x.id]}</span><span className={`block whitespace-nowrap text-[12px] md:text-[14px] ${i === k ? 'text-[rgb(var(--ink)/.65)]' : 'opacity-60'}`}>{x.dates.length} dates</span></span>
           </button>
         ))}
       </div>
