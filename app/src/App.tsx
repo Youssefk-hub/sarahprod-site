@@ -323,6 +323,12 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
   const panneau = useRef<HTMLDivElement>(null)
   const onglets = useRef<(HTMLButtonElement | null)[]>([])
   const premier = useRef(true)
+  /* rangée d'affiches qu'on fait défiler : deux flèches, grisées au bout */
+  const rang = useRef<HTMLDivElement>(null)
+  const [bout, setBout] = useState<[boolean, boolean]>([true, false])
+  const maj = () => { const r = rang.current; if (r) setBout([r.scrollLeft < 4, r.scrollLeft + r.clientWidth > r.scrollWidth - 4]) }
+  useEffect(() => { maj(); window.addEventListener('resize', maj); return () => window.removeEventListener('resize', maj) }, [])
+  const glisser = (sens: number) => { const r = rang.current; if (r) r.scrollBy({ left: sens * r.clientWidth * 0.8, behavior: calme() ? 'auto' : 'smooth' }) }
   useEffect(() => {
     if (premier.current) { premier.current = false; return }
     if (calme() || !panneau.current) return
@@ -338,14 +344,23 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
     <section className="reveal mx-auto max-w-[1440px] px-6 pb-28 pt-8 md:px-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 className={H2}>Nos spectacles en tournée</h2>
-        <p className="text-[16px] text-[rgb(var(--ink)/.6)]">{EN_TOURNEE.length} spectacles, {TOUTES.length} dates</p>
+        <div className="flex items-center gap-4">
+          <p className="text-[16px] text-[rgb(var(--ink)/.6)]">{EN_TOURNEE.length} spectacles, {TOUTES.length} dates</p>
+          {!(bout[0] && bout[1]) && <div className="flex gap-2">
+            {([[-1, 'Spectacles précédents', bout[0]], [1, 'Spectacles suivants', bout[1]]] as const).map(([d, l, off]) => (
+              <button key={d} onClick={() => glisser(d)} disabled={off} aria-label={l} className="appui flex h-11 w-11 items-center justify-center border border-[rgb(var(--ink)/.35)] text-[20px] transition-opacity hover:border-[rgb(var(--ink))] disabled:opacity-30">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" style={{ transform: d < 0 ? 'scaleX(-1)' : undefined }}><path d="M3 9h12M10 4l5 5-5 5" /></svg>
+              </button>
+            ))}
+          </div>}
+        </div>
       </div>
-      <div role="tablist" aria-label="Spectacles en tournée" onKeyDown={touche} className="rail mt-8 grid grid-cols-3 gap-2 md:mt-10 md:flex md:overflow-x-auto">
+      <div ref={rang} onScroll={maj} role="tablist" aria-label="Spectacles en tournée" onKeyDown={touche} className="rail -mx-6 mt-8 flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 md:mx-0 md:mt-10 md:scroll-px-0 md:px-0">
         {EN_TOURNEE.map((x, i) => (
           <button key={x.id} ref={(el) => { onglets.current[i] = el }} role="tab" id={`ong-${x.id}`} aria-selected={i === k} aria-controls={`pan-${x.id}`} tabIndex={i === k ? 0 : -1} onClick={() => setK(i)}
-            style={scene(x.id)} className={`onglet appui-l flex min-w-0 shrink-0 flex-col items-start gap-2 p-2 text-left md:flex-row md:items-center md:gap-3 md:py-2 md:pl-2 md:pr-5 ${i === k ? 'bg-[rgb(var(--bg))] text-[rgb(var(--ink))]' : 'bg-[rgb(var(--ink)/.0)] text-current hover:bg-[rgb(var(--bg)/.12)]'}`}>
-            <img src={aff(x.id)} alt="" className="h-16 w-auto md:h-14" />
-            <span className="min-w-0"><span className="block text-[13px] font-semibold leading-tight md:whitespace-nowrap md:text-[16px]">{NOM[x.id]}</span><span className={`block whitespace-nowrap text-[12px] md:text-[14px] ${i === k ? 'text-[rgb(var(--ink)/.65)]' : 'opacity-60'}`}>{x.dates.length} dates</span></span>
+            style={scene(x.id)} className={`onglet appui-l flex w-[150px] shrink-0 snap-start flex-col items-start gap-3 p-2.5 text-left md:w-auto md:flex-row md:items-center md:gap-3 md:py-2 md:pl-2 md:pr-5 ${i === k ? 'bg-[rgb(var(--bg))] text-[rgb(var(--ink))]' : 'bg-[rgb(var(--ink)/.0)] text-current hover:bg-[rgb(var(--bg)/.12)]'}`}>
+            <img src={aff(x.id)} alt="" className="aspect-[2/3] w-full object-cover md:h-14 md:w-auto" />
+            <span className="min-w-0"><span className="block text-[15px] font-semibold leading-tight md:whitespace-nowrap md:text-[16px]">{NOM[x.id]}</span><span className={`block whitespace-nowrap text-[13px] md:text-[14px] ${i === k ? 'text-[rgb(var(--ink)/.65)]' : 'opacity-60'}`}>{x.dates.length} dates</span></span>
           </button>
         ))}
       </div>
