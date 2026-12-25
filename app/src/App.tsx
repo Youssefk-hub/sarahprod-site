@@ -365,8 +365,8 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
         ))}
       </div>
       <div ref={panneau}>{EN_TOURNEE.map((s, i) => { const phrase = (s.texte[0] || '').split(/(?<=[.!?])\s/)[0]; return (
-      <div key={s.id} id={`pan-${s.id}`} role="tabpanel" aria-labelledby={`ong-${s.id}`} hidden={i !== k} style={scene(s.id)} className="panneau bg-[rgb(var(--bg))] text-[rgb(var(--ink))]">
-        <div className="grid gap-8 p-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:p-12">
+      <div key={s.id} id={`pan-${s.id}`} role="tabpanel" aria-labelledby={`ong-${s.id}`} hidden={i !== k} style={scene(s.id)} className="panneau mx-[calc(50%-50vw)] bg-[rgb(var(--bg))] text-[rgb(var(--ink))]">
+        <div className="mx-auto grid max-w-[1440px] gap-8 px-6 py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 md:px-12 md:py-16">
           <A to={{ p: 'spectacle', id: s.id }} className="p-in appui-l hidden self-start md:block" aria-label={`Voir ${s.titre}`}><img src={aff(s.id)} alt={`Affiche ${s.titre}`} className="w-full shadow-[0_20px_50px_rgba(0,0,0,.45)]" /></A>
           <div className="min-w-0">
             <p className="p-in text-[15px] text-[rgb(var(--ink)/.65)]">{s.genre}</p>
