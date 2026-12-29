@@ -97,6 +97,10 @@ const pxTxt = (p: Px | null) => (p ? `${p.des ? 'dès ' : ''}${euros(p.n)} €` 
 /* teasers écartés : Dirty Dancing (vidéo IA avec filigrane Hailuo, visages façon acteurs du film), Livre de la Jungle (annonce « vacances de Toussaint », périmée) */
 const VID: Record<string, string> = { 'jungle-book': 'jungle-book', flashdance: 'flashdance', grease: 'grease', 'mamma-mia': 'mamma-mia', sardou: 'sardou', gitans: 'gitans', pinocchio: 'pinocchio' }
 const courte = (iso: string) => fmt(iso, { weekday: 'short', day: 'numeric', month: 'short' })
+/* compte à rebours réel jusqu'à la date, calculé chez le visiteur (jamais une fausse urgence) */
+const jours = (iso: string) => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(iso + 'T00:00:00').getTime() - t.getTime()) / 864e5) }
+const jMoins = (iso: string) => { const j = jours(iso); return j <= 0 ? 'Jour J' : j === 1 ? 'Demain' : `J-${j}` }
+const dansJ = (iso: string) => { const j = jours(iso); return j <= 0 ? 'aujourd\u2019hui' : j === 1 ? 'demain' : `dans ${j} jours` }
 
 /* rideau : les trois coups au chargement, puis rideau entre les pages */
 /* fin prévue du rideau : les animations de la page démarrent juste avant qu'il soit ouvert */
@@ -226,7 +230,6 @@ const tel = () => !window.matchMedia('(min-width: 768px)').matches
 
 function Accueil({ go }: { go: (p: Page) => void }) {
   const root = useRef<HTMLDivElement>(null)
-  const mur = ['flashdance', 'jungle-book', 'dirty-dancing', 'grease', 'sardou', 'mamma-mia', 'cendrillon', 'aladin', 'gitans']
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -247,11 +250,13 @@ function Accueil({ go }: { go: (p: Page) => void }) {
   return (
     <div ref={root}>
       <section className="relative overflow-hidden">
-        <div className="h-mur prog-mur pointer-events-none absolute bottom-0 right-0 top-[72px] flex w-[44%] gap-2 opacity-35 md:w-[46%] md:gap-3 md:opacity-100" aria-hidden="true">
-          {[0, 1, 2].map((c) => {
-            const tour = [...mur.slice(c * 3), ...mur.slice(0, c * 3)]
-            return <div key={c} className={`min-w-0 flex-1 flex-col gap-2 md:gap-3 ${c === 2 ? 'hidden md:flex' : 'flex'} ${c === 1 ? 'monte' : 'descend'}`}>{[...tour, ...tour].map((id, i) => <img key={i} src={aff(id)} alt="" className="aspect-[2/3] w-full object-cover" />)}</div>
-          })}
+        {/* fond du haut : des projecteurs aux couleurs des spectacles en tournée balaient la scène, avec du grain ; les affiches passent au second plan, plus bas */}
+        <div className="h-mur pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="lumieres absolute inset-0">
+            {[...EN_TOURNEE.map((x) => (TEINTE[x.id] || ['', '91 60 213'])[1]), '91 60 213'].slice(0, 6).map((c, i) => <span key={i} className={`lum lum-${i}`} style={{ background: `radial-gradient(closest-side, rgb(${c} / .95), rgb(${c} / 0))` }} />)}
+          </div>
+          <div className="grain-h absolute inset-[-50%]" />
+          <div className="voile absolute inset-0" />
         </div>
         <div className="relative mx-auto max-w-[1440px] px-6 pb-16 pt-32 md:min-h-[86svh] md:px-12 md:pt-36">
           <div className="max-w-[720px]">
@@ -280,6 +285,7 @@ function Accueil({ go }: { go: (p: Page) => void }) {
       </section>
 
       <Selecteur go={go} />
+      <OnYVa />
 
       <section className="bg-[rgb(var(--bg))]">
         <div className="mx-auto max-w-[1440px] px-6 py-32 md:px-12">
@@ -314,6 +320,74 @@ function Accueil({ go }: { go: (p: Page) => void }) {
         </div>
       </section>
     </div>
+  )
+}
+
+/* « Alors, on y va ? » : les 3 prochaines dates (une par spectacle) en paquet de billets ; le fond prend la couleur du billet du dessus */
+const POSE = [{ x: 0, y: 0, r: -3 }, { x: 22, y: -26, r: 5 }, { x: 44, y: -52, r: -8 }]
+function OnYVa() {
+  const root = useRef<HTMLElement>(null)
+  const T = EN_TOURNEE.slice(0, 3).map((x) => ({ ...x.dates[0], id: x.id }))
+  const [haut, setHaut] = useState(0)
+  const rang = (i: number) => (i - haut + T.length) % T.length
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const t = SplitText.create('.oy-h', { type: 'lines', mask: 'lines' })
+      const tl = gsap.timeline({ paused: true })
+      tl.from(t.lines, { yPercent: 105, duration: 1, stagger: 0.08, ease: 'expo.out' })
+        .from('.oy-b', { y: 220, rotation: (i: number) => [-28, 22, -14][i], duration: 1.1, stagger: 0.12, ease: 'back.out(1.3)' }, 0.1)
+        .from('.oy-p', { autoAlpha: 0, y: 12, duration: 0.6, ease: 'power3.out' }, 0.5)
+      vu(root.current, () => tl.play(), 0.2)
+    })
+    return () => mm.revert()
+  }, { scope: root })
+  if (!T.length) return null
+  const d0 = T[haut]
+  const suivant = () => setHaut((h) => (h + 1) % T.length)
+  return (
+    <section ref={root} style={scene(d0.id)} aria-labelledby="oy-t" className="relative overflow-hidden bg-[rgb(var(--bg))] text-[rgb(var(--ink))] transition-colors duration-700">
+      <div className="bande-x flex w-max gap-8 whitespace-nowrap border-y border-[rgb(var(--ink)/.15)] py-3 text-[15px] font-semibold" aria-hidden="true">
+        {[0, 1].map((k) => <span key={k} className="flex gap-8">{TOUTES.slice(0, 12).map((d) => <span key={d.id + d.iso + d.ville + k}>{NOM[d.id]}, {d.ville}, {fmt(d.iso, { day: 'numeric', month: 'short' })} <span className="text-[rgb(var(--acc))]">✶</span></span>)}</span>)}
+      </div>
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-6 pb-24 pt-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:px-12 md:py-32">
+        <div>
+          <h2 id="oy-t" className="oy-h text-[clamp(64px,10.5vw,176px)] font-[800] italic leading-[.86] tracking-[-0.055em]">Alors, on y <span className="whitespace-nowrap"><span className="text-[rgb(var(--acc))]">va</span>{'\u00a0'}?</span></h2>
+          <p className="oy-p mt-7 max-w-[40ch] text-[18px] leading-[1.5] text-[rgb(var(--ink)/.78)]">Les trois prochaines dates, tous spectacles confondus. Chaque billet ouvre la vente officielle de sa date.</p>
+        </div>
+        <div className="relative">
+          <ol className="relative mx-auto h-[330px] w-full max-w-[440px] list-none sm:h-[360px]" aria-label="Prochaines dates">
+            {T.map((d, i) => {
+              const r = rang(i), po = POSE[r], px = prix(d.id, d)
+              return (
+                <li key={d.id} className="oy-b absolute inset-x-0 bottom-0" style={{ zIndex: 10 - r }}>
+                  <a href={d.lien || undefined} target="_blank" rel="noopener" data-ville={d.ville} data-s={d.id} tabIndex={r === 0 ? 0 : -1} aria-hidden={r === 0 ? undefined : true}
+                    style={{ ...scene(d.id), transform: `translate(${po.x}px,${po.y}px) rotate(${po.r}deg)` }}
+                    className="appui-l grid min-h-[230px] grid-cols-[minmax(0,1fr)_86px] bg-[rgb(var(--acc))] text-[rgb(var(--bg))] shadow-[0_24px_60px_rgba(0,0,0,.5)] transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--ink))]">
+                    <span className="flex min-w-0 flex-col p-5">
+                      <span className="text-[14px] font-semibold">{NOM[d.id]}</span>
+                      <span className="mt-1 truncate text-[clamp(34px,5vw,46px)] font-[800] italic leading-none tracking-[-0.04em]">{d.ville}</span>
+                      <span className="mt-2 text-[16px] font-semibold first-letter:uppercase">{longue(d.iso)}{d.h ? `, ${d.h}` : ''}</span>
+                      <span className="text-[15px]">{d.salle || 'Salle indiquée sur la billetterie'}</span>
+                      <span className="mt-auto pt-4 text-[15px] font-semibold">{px ? `${pxTxt(px)} hors frais` : 'Prix sur la billetterie'}</span>
+                    </span>
+                    <span className="flex flex-col items-center justify-between border-l-[3px] border-dashed border-[rgb(var(--bg)/.45)] py-5">
+                      <span aria-hidden="true" className="text-[20px]">✶</span>
+                      <span className={`whitespace-nowrap font-[800] leading-none tracking-[-0.04em] [writing-mode:vertical-rl] rotate-180 ${jours(d.iso) > 1 ? 'text-[30px]' : 'text-[22px]'}`}>{jMoins(d.iso)}</span>
+                      <span className="text-[13px] font-semibold">J'y vais</span>
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ol>
+          <div className="oy-p mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button onClick={suivant} className="appui min-h-[48px] border border-[rgb(var(--ink)/.45)] px-6 text-[16px] font-semibold hover:border-[rgb(var(--ink))]">Billet suivant</button>
+            <p className="text-[15px] text-[rgb(var(--ink)/.7)]" aria-live="polite">{NOM[d0.id]} à {d0.ville}, {dansJ(d0.iso)}</p>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -644,6 +718,7 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
                 </h2>
                 {d.salle && <p className="mt-1 text-[18px] text-[rgb(var(--ink)/.75)]">{d.salle}</p>}
                 <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-5">
+                  <p className="cpt"><span className="text-[15px] text-[rgb(var(--ink)/.60)]">Lever de rideau</span><br /><span className="text-[56px] font-[650] leading-none tracking-[-0.05em]">{jours(d.iso) > 1 ? <>{jours(d.iso)}<span className="ml-1 text-[24px] tracking-[-0.02em]">jours</span></> : jMoins(d.iso)}</span><br /><span className="text-[14px] text-[rgb(var(--ink)/.60)]">avant {d.ville}</span></p>
                   {p ? <p><span className="text-[15px] text-[rgb(var(--ink)/.60)]">{p.des ? 'Places dès' : 'Place'}</span><br /><span className="text-[56px] font-[650] leading-none tracking-[-0.05em] text-[rgb(var(--acc))]"><span ref={pxEl}>{euros(p.n)}</span> €</span><br /><span className="text-[14px] text-[rgb(var(--ink)/.60)]">hors frais{p.note ? `, ${p.note}` : ''}</span></p>
                     : <p className="max-w-[24ch] text-[16px] text-[rgb(var(--ink)/.70)]">Le prix de cette date est affiché sur la billetterie.</p>}
                   {d.lien ? <a href={d.lien} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className={BTN}>Acheter sur {vendeur(d.lien)}</a> : <p className="text-[16px]">La billetterie de cette date ouvre bientôt.</p>}
@@ -706,7 +781,7 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
 
       {d && d.lien && (
         <div style={scene(id)} className="barre-achat fixed inset-x-0 bottom-0 z-40 flex items-center text-[rgb(var(--ink))] justify-between gap-4 border-t border-[rgb(var(--ink)/.15)] bg-[rgb(var(--bg))] px-5 py-3 md:hidden">
-          <p className="min-w-0 text-[14px] leading-tight"><span className="block truncate font-semibold">{d.ville}, {courte(d.iso)}</span><span className="text-[rgb(var(--ink)/.60)]">{p ? `${pxTxt(p)} hors frais` : 'prix sur la billetterie'}</span></p>
+          <p className="min-w-0 text-[14px] leading-tight"><span className="block truncate font-semibold">{d.ville}, {courte(d.iso)} <span className="text-[rgb(var(--acc))]">{jMoins(d.iso)}</span></span><span className="text-[rgb(var(--ink)/.60)]">{p ? `${pxTxt(p)} hors frais` : 'prix sur la billetterie'}</span></p>
           <a href={d.lien} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className="appui shrink-0 bg-[rgb(var(--ink))] px-5 py-3 text-[15px] font-semibold text-[rgb(var(--bg))]">Acheter</a>
         </div>
       )}
@@ -1080,16 +1155,16 @@ function Pied({ go }: { go: (p: Page) => void }) {
     <footer className="border-t border-[rgb(var(--ink)/.10)]">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-baseline justify-between gap-6 px-6 py-12 text-[15px] text-[rgb(var(--ink)/.55)] md:px-12">
         <span className="text-[rgb(var(--ink))]">Sarah Productions</span>
-        <nav aria-label="Pied de page" className="flex flex-wrap gap-x-8 gap-y-2">
-          <A to={{ p: 'accueil' }} className="hover:text-[rgb(var(--ink))]">Spectacles</A>
-          <A to={{ p: 'programme' }} className="hover:text-[rgb(var(--ink))]">Programme</A>
-          <A to={{ p: 'actus' }} className="hover:text-[rgb(var(--ink))]">Actualités</A>
-          <A to={{ p: 'apropos' }} className="hover:text-[rgb(var(--ink))]">À propos</A>
-          <A to={{ p: 'pros' }} className="hover:text-[rgb(var(--ink))]">Programmateurs</A>
-          <A to={{ p: 'alertes' }} className="hover:text-[rgb(var(--ink))]">Être prévenu des dates</A>
-          <A to={{ p: 'contact' }} className="hover:text-[rgb(var(--ink))]">Contact</A>
-          <A to={{ p: 'mentions' }} className="hover:text-[rgb(var(--ink))]">Mentions légales</A>
-          <A to={{ p: 'confidentialite' }} className="hover:text-[rgb(var(--ink))]">Confidentialité</A>
+        <nav aria-label="Pied de page" className="flex flex-wrap gap-x-8 gap-y-0">
+          <A to={{ p: 'accueil' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Spectacles</A>
+          <A to={{ p: 'programme' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Programme</A>
+          <A to={{ p: 'actus' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Actualités</A>
+          <A to={{ p: 'apropos' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">À propos</A>
+          <A to={{ p: 'pros' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Programmateurs</A>
+          <A to={{ p: 'alertes' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Être prévenu des dates</A>
+          <A to={{ p: 'contact' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Contact</A>
+          <A to={{ p: 'mentions' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Mentions légales</A>
+          <A to={{ p: 'confidentialite' }} className="inline-flex min-h-[44px] items-center hover:text-[rgb(var(--ink))]">Confidentialité</A>
         </nav>
       </div>
     </footer>
