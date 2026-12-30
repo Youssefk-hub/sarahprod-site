@@ -46,16 +46,27 @@ ROUTES += [(f"/spectacle/{s}", f"spectacle/{s}.html") for s in G["SPECTACLES"]]
 GARDER = re.compile(r'<meta\b[^>]*>|<title>.*?</title>|<link\b[^>]*rel="(?:canonical|icon|apple-touch-icon|manifest|alternate|shortcut icon)"[^>]*>|'
                     r'<script type="application/ld\+json">.*?</script>|<script\b[^>]*src="[^"]*(?:cookies\.js|_vercel)[^"]*"[^>]*></script>', re.S)
 
+AVANT_REFONTE = "51d54c2^"  # dernier état de l'ancien site, source des balises SEO perdues
+
 def tete(fichier, route):
-    """balises SEO de la page (celles de l'ancien site ou du générateur), sans ses styles ni ses scripts d'affichage"""
+    """balises SEO de la page (celles de l'ancien site ou du générateur), sans ses styles ni ses scripts d'affichage.
+    Si une construction précédente les a perdues (pas de <title>), on les reprend dans l'ancien site (git, avant la refonte)."""
+    gardees = ""
     if os.path.exists(fichier):
         h = open(fichier, encoding="utf-8").read()
-        m = re.search(r"<head>(.*?)</head>", h, re.S)
+        m = re.search(r"<head([^>]*)>(.*?)</head>", h, re.S)
         if m and "data-sp-tete" in m.group(1):
-            gardees = re.search(r"<!--seo-->(.*?)<!--/seo-->", m.group(1), re.S).group(1).strip()
-        else:
+            gardees = re.search(r"<!--seo-->(.*?)<!--/seo-->", m.group(2), re.S).group(1).strip()
+        elif m:
+            gardees = "\n".join(x for x in GARDER.findall(m.group(2)) if 'charset' not in x and 'name="viewport"' not in x)
+    if "<title>" not in gardees:
+        try:
+            ancien = subprocess.run(["git", "show", f"{AVANT_REFONTE}:{fichier}"], capture_output=True, text=True, check=True).stdout
+            m = re.search(r"<head[^>]*>(.*?)</head>", ancien, re.S)
             gardees = "\n".join(x for x in GARDER.findall(m.group(1) if m else "") if 'charset' not in x and 'name="viewport"' not in x)
-    else:
+        except subprocess.CalledProcessError:
+            gardees = ""
+    if "<title>" not in gardees and route.strip("/") in NOUVELLES:
         t, d = NOUVELLES[route.strip("/")]
         gardees = (f'<title>{html.escape(t)}</title>\n<meta name="description" content="{html.escape(d)}">\n'
                    f'<link rel="canonical" href="{SITE}{route}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -63,6 +74,8 @@ def tete(fichier, route):
                    f'<meta property="og:url" content="{SITE}{route}">\n<meta property="og:image" content="{SITE}/images/accueil/scene.jpg">\n<script src="/js/cookies.js" defer></script>')
     if "cookies.js" not in gardees:
         gardees += '\n<script src="/js/cookies.js" defer></script>'
+    # tournée annoncée en France et en Belgique uniquement ; pas de chiffres figés de l'ancien site
+    gardees = gardees.replace("en France, en Belgique et en Suisse", "en France et en Belgique")
     return gardees.replace(MAIL_ANCIEN, MAIL)
 
 # 4 : capture de chaque page

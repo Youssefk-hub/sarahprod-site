@@ -228,6 +228,146 @@ const vu = (el: Element | null, jouer: () => void, seuil = 0.2) => {
 }
 const tel = () => !window.matchMedia('(min-width: 768px)').matches
 
+/* fond du haut : un rideau de scène en velours aux couleurs Sarah Prod (nuit, violet, reflets jaunes) qui ondule doucement ;
+   une lumière de scène chaude glisse dessus et suit la souris sur ordinateur. WebGL à demi-résolution, arrêté hors écran,
+   onglet caché ou mouvement réduit (image fixe). Sans WebGL, le dégradé CSS du conteneur reste visible. */
+const RIDEAU_FS = `precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float O;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 q=vec2(uv.x*asp,uv.y);float bas=1.-uv.y;
+ float sway=sin(T*.35+uv.y*2.2)*.035*bas*bas+n(vec2(uv.x*3.,T*.15))*.02*bas;float x=q.x+sway;
+ float dens=mix(24.,38.,smoothstep(.1,1.,uv.y));
+ float f=x*dens+1.2*sin(uv.y*1.7+x*2.1+T*.22)+2.2*n(vec2(x*4.,uv.y*.8+T*.06));
+ float pli=.5+.5*sin(f),pli2=.5+.5*sin(f*2.31+1.7);float sh=pow(pli,1.6)*.8+pli2*.2;
+ vec3 nuit=vec3(.043,.027,.149),vio=vec3(.357,.235,.835),jau=vec3(.988,.871,.008);
+ vec2 L=vec2(M.x*asp,M.y);float d=length(q-L);float lum=exp(-d*d*1.6)*1.45+.34;
+ vec3 c=mix(nuit*.5,vio*1.05,sh*lum);c+=jau*pow(sh,7.)*lum*.7;c+=vec3(1.,.82,.45)*exp(-d*d*9.)*.12;
+ float rampe=smoothstep(.22,0.,uv.y);c+=jau*rampe*.10*(.6+.4*sin(T*1.3+uv.x*20.));
+ c*=1.-.55*pow(length((uv-.5)*vec2(1.,1.2)),2.);c+=(h(gl_FragCoord.xy+fract(T)*97.)-.5)*.06;
+ gl_FragColor=vec4(c*O,1.);}`
+function Velours() {
+  const cv = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const c = cv.current!, gl = c.getContext('webgl', { antialias: false })
+    if (!gl) return
+    const sh = (t: number, src: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, src); gl.compileShader(o); return o }
+    const pr = gl.createProgram()!
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, RIDEAU_FS)); gl.linkProgram(pr); gl.useProgram(pr)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0)
+    const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uM = gl.getUniformLocation(pr, 'M'), uO = gl.getUniformLocation(pr, 'O')
+    const zone = c.parentElement!, k = tel() ? 0.5 : 0.6, fixe = calme()
+    let raf = 0, actif = true, op = fixe ? 1 : 0, souris = false
+    const t0 = performance.now(), m = { x: 0.72, y: 0.78 }, vise = { x: 0.72, y: 0.78 }
+    const taille = () => { const r = zone.getBoundingClientRect(); c.width = Math.max(2, r.width * k); c.height = Math.max(2, r.height * k); gl.viewport(0, 0, c.width, c.height) }
+    const rendu = (now: number) => {
+      const t = (now - t0) / 1000
+      if (!souris) { vise.x = 0.68 + Math.sin(t * 0.13) * 0.18; vise.y = 0.72 + Math.cos(t * 0.11) * 0.12 }
+      m.x += (vise.x - m.x) * 0.04; m.y += (vise.y - m.y) * 0.04; if (op < 1) op = Math.min(1, op + 0.012)
+      gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, t); gl.uniform2f(uM, m.x, m.y); gl.uniform1f(uO, op); gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    const boucle = (now: number) => { rendu(now); if (actif) raf = requestAnimationFrame(boucle) }
+    taille()
+    const ro = new ResizeObserver(() => { taille(); if (fixe) rendu(t0 + 8000) }); ro.observe(zone)
+    if (fixe) { rendu(t0 + 8000); return () => ro.disconnect() }
+    const io = new IntersectionObserver(([e]) => { const v = e.isIntersecting && !document.hidden; if (v && !actif) { actif = true; raf = requestAnimationFrame(boucle) } else if (!v) { actif = false; cancelAnimationFrame(raf) } }); io.observe(zone)
+    const vis = () => { if (document.hidden) { actif = false; cancelAnimationFrame(raf) } else if (!actif) { actif = true; raf = requestAnimationFrame(boucle) } }
+    document.addEventListener('visibilitychange', vis)
+    const bouge = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(), y = (e.clientY - r.top) / r.height; if (y < 0 || y > 1) { souris = false; return } souris = true; vise.x = (e.clientX - r.left) / r.width; vise.y = 1 - y }
+    window.addEventListener('pointermove', bouge, { passive: true })
+    raf = requestAnimationFrame(boucle)
+    return () => { actif = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pointermove', bouge) }
+  }, [])
+  return <canvas ref={cv} className="absolute inset-0 h-full w-full" />
+}
+
+/* variante « lever de rideau » : un vrai rideau de théâtre rouge, avec lambrequin et frange, qui s'ouvre au chargement
+   (après les trois coups) sur une scène éclairée par une poursuite ; les pans ondulent et se resserrent à l'embrasse.
+   (la variante velours violet, Velours, reste au-dessus, prête à être remise) */
+const SCENE_FS = `precision mediump float;uniform vec2 R;uniform float T;uniform float OUV;uniform vec2 M;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+vec3 velours(float u,float y,float s){
+ float f=u*6.2831*8.+.6*sin(y*3.+T*.5+s)+1.2*n(vec2(u*6.,y*1.5+T*.08+s));
+ float sh=pow(.5+.5*sin(f),1.3)*.85+.15*(.5+.5*sin(f*2.2+1.));
+ vec3 c=mix(vec3(.09,.0,.015),vec3(.62,.03,.07),sh);c+=vec3(1.,.45,.3)*pow(sh,12.)*.35;return c;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float y=uv.y;
+ vec3 c=vec3(.02,.012,.02);
+ vec2 sp=vec2(.5+(M.x-.5)*.25,.16);float d=length((uv-sp)*vec2(1.,3.2));
+ c+=vec3(1.,.85,.6)*exp(-d*d*9.)*.55*OUV;
+ float faisc=exp(-pow((uv.x-sp.x-(1.-y)*.0)/(.10+.18*(1.-y)),2.))*smoothstep(.15,1.,y)*.10*OUV;c+=vec3(1.,.9,.75)*faisc*(.8+.4*n(vec2(uv.x*6.,y*3.-T*.2)));
+ float emb=exp(-pow((y-.36)/.2,2.))*.42*OUV;
+ float sway=.012*sin(T*.7+y*4.)*(1.-y);
+ float L=mix(.5,.13,OUV)*(1.-emb)+sway;
+ float Rr=1.-mix(.5,.13,OUV)*(1.-emb)+sway*.8;
+ float hem=smoothstep(0.,.05,y);
+ if(uv.x<L){float u=uv.x/L;vec3 v=velours(u,y,0.);v*=mix(1.,.35,smoothstep(.75,1.,u)*OUV);c=v;}
+ else if(uv.x>Rr){float u=(1.-uv.x)/(1.-Rr);vec3 v=velours(u,y,3.);v*=mix(1.,.35,smoothstep(.75,1.,u)*OUV);c=v;}
+ else{float o=min(uv.x-L,Rr-uv.x);c*=smoothstep(0.,.06,o)*.6+.4;}
+ float vb=.84+.025*abs(sin(uv.x*3.1416*7.));
+ if(y>vb){float f=uv.x*6.2831*14.+2.*sin(uv.x*3.1416*7.);float sh=.5+.5*sin(f);sh=pow(sh,1.2)*(.6+.4*smoothstep(vb,1.,y));
+  c=mix(vec3(.08,0.,.012),vec3(.55,.03,.06),sh);c+=vec3(1.,.5,.3)*pow(sh,12.)*.3;}
+ float fr=smoothstep(.012,0.,abs(y-vb+.004));c=mix(c,vec3(.99,.87,.01)*(.55+.45*n(vec2(uv.x*220.,1.))),fr*.9);
+ c*=1.-.35*pow(length((uv-vec2(.5,.45))*vec2(1.,1.3)),2.);
+ c+=(h(gl_FragCoord.xy+fract(T)*97.)-.5)*.04;
+ gl_FragColor=vec4(c,1.);}`
+function LeverRideau() {
+  const cv = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const c = cv.current!, gl = c.getContext('webgl', { antialias: false })
+    if (!gl) return
+    const sh = (t: number, src: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, src); gl.compileShader(o); return o }
+    const pr = gl.createProgram()!
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, SCENE_FS)); gl.linkProgram(pr); gl.useProgram(pr)
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0)
+    const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uO = gl.getUniformLocation(pr, 'OUV'), uM = gl.getUniformLocation(pr, 'M')
+    const zone = c.parentElement!, k = tel() ? 0.55 : 0.65, fixe = calme()
+    const etat = { ouv: fixe ? 1 : 0 }, m = { x: 0.5 }, vise = { x: 0.5 }
+    let raf = 0, actif = true
+    const t0 = performance.now()
+    const taille = () => { const r = zone.getBoundingClientRect(); c.width = Math.max(2, r.width * k); c.height = Math.max(2, r.height * k); gl.viewport(0, 0, c.width, c.height) }
+    const rendu = (now: number) => { const t = (now - t0) / 1000; m.x += (vise.x - m.x) * 0.05; gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, t); gl.uniform1f(uO, etat.ouv); gl.uniform2f(uM, m.x, 0.5); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+    const boucle = (now: number) => { rendu(now); if (actif) raf = requestAnimationFrame(boucle) }
+    taille()
+    const ro = new ResizeObserver(() => { taille(); if (fixe) rendu(t0 + 5000) }); ro.observe(zone)
+    if (fixe) { rendu(t0 + 5000); return () => ro.disconnect() }
+    /* le rideau s'ouvre juste après les trois coups */
+    const tw = gsap.to(etat, { ouv: 1, duration: 2.4, ease: 'power3.inOut', delay: attente(0.1) })
+    const io = new IntersectionObserver(([e]) => { const v = e.isIntersecting && !document.hidden; if (v && !actif) { actif = true; raf = requestAnimationFrame(boucle) } else if (!v) { actif = false; cancelAnimationFrame(raf) } }); io.observe(zone)
+    const vis = () => { if (document.hidden) { actif = false; cancelAnimationFrame(raf) } else if (!actif) { actif = true; raf = requestAnimationFrame(boucle) } }
+    document.addEventListener('visibilitychange', vis)
+    const bouge = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); vise.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) }
+    window.addEventListener('pointermove', bouge, { passive: true })
+    raf = requestAnimationFrame(boucle)
+    return () => { actif = false; cancelAnimationFrame(raf); tw.kill(); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pointermove', bouge) }
+  }, [])
+  return <canvas ref={cv} className="absolute inset-0 h-full w-full" />
+}
+
+/* rideau épuré : deux pans rouges unis (plis très doux, sans dorure ni effet 3D) qui s'ouvrent après les trois coups
+   et restent en fine bordure de chaque côté de la scène. Seul transform bouge. */
+function RideauSimple() {
+  const r = useRef<HTMLDivElement>(null)
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.pan-g', { xPercent: 0, duration: 1.8, ease: 'power3.inOut', delay: attente(0.05) })
+      gsap.from('.pan-d', { xPercent: 0, duration: 1.8, ease: 'power3.inOut', delay: attente(0.05) })
+    })
+    return () => mm.revert()
+  }, { scope: r })
+  const tissu = 'repeating-linear-gradient(90deg,#6d0a13 0,#8e111c 18px,#760c16 36px,#8a101b 54px,#6d0a13 72px)'
+  return (
+    <div ref={r} className="absolute inset-0 overflow-hidden bg-[#070707]">
+      <div className="pan-g absolute inset-y-0 left-0 w-1/2 [transform:translateX(-88%)]" style={{ background: tissu }} />
+      <div className="pan-d absolute inset-y-0 right-0 w-1/2 [transform:translateX(88%)]" style={{ background: tissu }} />
+    </div>
+  )
+}
+
 function Accueil({ go }: { go: (p: Page) => void }) {
   const root = useRef<HTMLDivElement>(null)
   useGSAP(() => {
@@ -235,7 +375,7 @@ function Accueil({ go }: { go: (p: Page) => void }) {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const t = SplitText.create('.h1', { type: 'lines', mask: 'lines' })
       gsap.from(t.lines, { yPercent: 105, duration: 1.1, stagger: 0.09, ease: 'expo.out', delay: attente(0.1) })
-      gsap.from('.h-sub > *', { autoAlpha: 0, y: 16, duration: 0.7, stagger: 0.06, delay: attente(0.45), ease: 'power3.out' })
+      gsap.from('.h-sub > *', { y: 24, duration: 0.9, stagger: 0.08, delay: attente(1.2), ease: 'power3.out' })
       gsap.from('.h-mur > div', { autoAlpha: 0, yPercent: 8, duration: 1.2, stagger: 0.12, delay: attente(), ease: 'expo.out' })
       gsap.to('.h-defile', { xPercent: -50, duration: 60, ease: 'none', repeat: -1 })
       gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => { const t = gsap.from(el, { y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out', paused: true }); vu(el, () => t.play(), 0.1) })
@@ -243,42 +383,20 @@ function Accueil({ go }: { go: (p: Page) => void }) {
     return () => mm.revert()
   }, { scope: root })
 
-  /* la ville tapée filtre tout de suite les prochaines dates, tous spectacles confondus */
-  const [ou, setOu] = useState('')
-  /* sans ville tapée : la prochaine date de chaque spectacle, pas cinq fois la même salle */
-  const proches = ou ? TOUTES.filter((d) => sans(d.ville).includes(sans(ou))).slice(0, 6) : EN_TOURNEE.map((x) => ({ ...x.dates[0], id: x.id }))
   return (
     <div ref={root}>
       <section className="relative overflow-hidden">
-        {/* fond du haut : des projecteurs aux couleurs des spectacles en tournée balaient la scène, avec du grain ; les affiches passent au second plan, plus bas */}
-        <div className="h-mur pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="lumieres absolute inset-0">
-            {[...EN_TOURNEE.map((x) => (TEINTE[x.id] || ['', '91 60 213'])[1]), '91 60 213'].slice(0, 6).map((c, i) => <span key={i} className={`lum lum-${i}`} style={{ background: `radial-gradient(closest-side, rgb(${c} / .95), rgb(${c} / 0))` }} />)}
-          </div>
-          <div className="grain-h absolute inset-[-50%]" />
+        {/* fond du haut : rideau de scène en velours animé ; les affiches passent au second plan, plus bas */}
+        <div className="h-mur pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(120%_90%_at_75%_10%,#2a1a6e,#0b0726_60%,#050310)]" aria-hidden="true">
+          <Velours />
           <div className="voile absolute inset-0" />
         </div>
-        <div className="relative mx-auto max-w-[1440px] px-6 pb-16 pt-32 md:min-h-[86svh] md:px-12 md:pt-36">
-          <div className="max-w-[720px]">
-            <h1 className="h1 text-[clamp(48px,6.4vw,104px)] font-[650] leading-[.94] tracking-[-0.045em]">Comédies musicales en tournée<span className="mt-4 block text-[clamp(24px,2.6vw,40px)] font-semibold tracking-[-0.03em] text-[rgb(var(--ink)/.6)]">{TOUTES.length} dates dans {NB_VILLES} villes</span></h1>
-            <div className="h-sub mt-10">
-              <label htmlFor="ou" className="block text-[16px] text-[rgb(var(--ink)/.65)]">Votre ville</label>
-              <input id="ou" value={ou} onChange={(e) => setOu(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') go({ p: 'programme', q: ou }) }} placeholder="Melun, Toulouse, Lille..." autoComplete="off"
-                className="mt-2 w-full border-b-2 border-[rgb(var(--ink))] bg-transparent pb-3 text-[clamp(28px,3vw,40px)] font-[650] tracking-[-0.03em] placeholder:text-[rgb(var(--ink)/.25)] focus:outline-none" />
-              <p className="mt-6 text-[15px] text-[rgb(var(--ink)/.55)]">{ou ? `Dates à « ${ou} »` : 'Prochaine date de chaque spectacle'}</p>
-              <ul className="mt-1" aria-live="polite">
-                {proches.map((d) => (
-                  <li key={d.id + d.iso + d.ville}>
-                    <A to={{ p: 'spectacle', id: d.id, ville: d.ville }} className="appui-l group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-4 py-3 text-left">
-                      <span className="w-[4.2em] whitespace-nowrap text-[15px] text-[rgb(var(--ink)/.6)]">{fmt(d.iso, { day: 'numeric', month: 'short' })}</span>
-                      <span className="min-w-0"><span className="block truncate text-[22px] font-semibold leading-tight">{d.ville}</span><span className="block truncate text-[15px] text-[rgb(var(--ink)/.6)]">{NOM[d.id]}{d.salle ? `, ${d.salle}` : ''}</span></span>
-                      <span className="text-[18px] font-[650]">{pxTxt(prix(d.id, d))}</span>
-                    </A>
-                  </li>
-                ))}
-                {!proches.length && <li className="py-3 text-[18px]">Pas de date à « {ou} » pour l'instant.</li>}
-              </ul>
-              <A to={{ p: 'programme', q: ou }} className={`${BTN} mt-6`}>{ou ? `Toutes les dates à ${ou}` : 'Toutes les dates'}</A>
+        <div className="relative mx-auto flex min-h-[64svh] max-w-[1440px] flex-col justify-end px-6 pb-16 pt-32 md:min-h-[72svh] md:px-12 md:pb-20">
+          <div className="max-w-[760px]">
+            <h1 className="h1 text-[clamp(48px,6.4vw,104px)] font-[650] leading-[.94] tracking-[-0.045em]">Comédies musicales en tournée<span className="mt-4 block text-[clamp(22px,2.4vw,36px)] font-semibold tracking-[-0.03em] text-[rgb(var(--ink)/.6)]">{TOUTES.length} dates dans {NB_VILLES} villes</span></h1>
+            <div className="h-sub mt-10 flex flex-wrap gap-3">
+              <a href="#spectacles" onClick={(e) => { e.preventDefault(); document.getElementById('spectacles')?.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth' }) }} className={BTN}>Voir les spectacles</a>
+              <A to={{ p: 'programme' }} className="appui inline-flex min-h-[52px] items-center border border-[rgb(var(--ink)/.55)] px-7 text-[16px] font-semibold hover:border-[rgb(var(--ink))]">Voir toutes les dates</A>
             </div>
           </div>
         </div>
@@ -324,6 +442,8 @@ function Accueil({ go }: { go: (p: Page) => void }) {
 }
 
 /* « Alors, on y va ? » : les 3 prochaines dates (une par spectacle) en paquet de billets ; le fond prend la couleur du billet du dessus */
+/* couleur du billet : celle qui distingue le mieux chaque spectacle (Flashdance en bleu de son affiche, Dirty Dancing en rose) */
+const BILLET: Record<string, string> = { flashdance: '74 163 255', 'dirty-dancing': '255 64 160', 'jungle-book': '214 224 74', grease: '242 84 98', sardou: '217 178 122', 'mamma-mia': '240 160 97' }
 const POSE = [{ x: 0, y: 0, r: -3 }, { x: 22, y: -26, r: 5 }, { x: 44, y: -52, r: -8 }]
 function OnYVa() {
   const root = useRef<HTMLElement>(null)
@@ -347,12 +467,9 @@ function OnYVa() {
   const suivant = () => setHaut((h) => (h + 1) % T.length)
   return (
     <section ref={root} style={scene(d0.id)} aria-labelledby="oy-t" className="relative overflow-hidden bg-[rgb(var(--bg))] text-[rgb(var(--ink))] transition-colors duration-700">
-      <div className="bande-x flex w-max gap-8 whitespace-nowrap border-y border-[rgb(var(--ink)/.15)] py-3 text-[15px] font-semibold" aria-hidden="true">
-        {[0, 1].map((k) => <span key={k} className="flex gap-8">{TOUTES.slice(0, 12).map((d) => <span key={d.id + d.iso + d.ville + k}>{NOM[d.id]}, {d.ville}, {fmt(d.iso, { day: 'numeric', month: 'short' })} <span className="text-[rgb(var(--acc))]">✶</span></span>)}</span>)}
-      </div>
       <div className="mx-auto grid max-w-[1440px] gap-14 px-6 pb-24 pt-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:px-12 md:py-32">
         <div>
-          <h2 id="oy-t" className="oy-h text-[clamp(64px,10.5vw,176px)] font-[800] italic leading-[.86] tracking-[-0.055em]">Alors, on y <span className="whitespace-nowrap"><span className="text-[rgb(var(--acc))]">va</span>{'\u00a0'}?</span></h2>
+          <h2 id="oy-t" className="oy-h pb-[.08em] text-[clamp(64px,10.5vw,176px)] font-[800] italic leading-[.96] tracking-[-0.055em]">Alors, on y <span className="whitespace-nowrap"><span className="text-[rgb(var(--acc))]">va</span>{'\u00a0'}?</span></h2>
           <p className="oy-p mt-7 max-w-[40ch] text-[18px] leading-[1.5] text-[rgb(var(--ink)/.78)]">Les trois prochaines dates, tous spectacles confondus. Chaque billet ouvre la vente officielle de sa date.</p>
         </div>
         <div className="relative">
@@ -362,7 +479,7 @@ function OnYVa() {
               return (
                 <li key={d.id} className="oy-b absolute inset-x-0 bottom-0" style={{ zIndex: 10 - r }}>
                   <a href={d.lien || undefined} target="_blank" rel="noopener" data-ville={d.ville} data-s={d.id} tabIndex={r === 0 ? 0 : -1} aria-hidden={r === 0 ? undefined : true}
-                    style={{ ...scene(d.id), transform: `translate(${po.x}px,${po.y}px) rotate(${po.r}deg)` }}
+                    style={{ ...scene(d.id), ['--acc' as string]: BILLET[d.id] || (TEINTE[d.id] || [])[1], transform: `translate(${po.x}px,${po.y}px) rotate(${po.r}deg)` }}
                     className="appui-l grid min-h-[230px] grid-cols-[minmax(0,1fr)_86px] bg-[rgb(var(--acc))] text-[rgb(var(--bg))] shadow-[0_24px_60px_rgba(0,0,0,.5)] transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--ink))]">
                     <span className="flex min-w-0 flex-col p-5">
                       <span className="text-[14px] font-semibold">{NOM[d.id]}</span>
@@ -415,7 +532,7 @@ function Selecteur({ go }: { go: (p: Page) => void }) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); choisir((k - 1 + n) % n) }
   }
   return (
-    <section className="reveal mx-auto max-w-[1440px] px-6 pb-28 pt-8 md:px-12">
+    <section id="spectacles" className="reveal mx-auto max-w-[1440px] scroll-mt-24 px-6 pb-28 pt-16 md:px-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 className={H2}>Nos spectacles en tournée</h2>
         <div className="flex items-center gap-4">
