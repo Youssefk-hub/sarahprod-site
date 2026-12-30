@@ -231,14 +231,19 @@ const tel = () => !window.matchMedia('(min-width: 768px)').matches
 /* fond du haut : un rideau de scène en velours aux couleurs Sarah Prod (nuit, violet, reflets jaunes) qui ondule doucement ;
    une lumière de scène chaude glisse dessus et suit la souris sur ordinateur. WebGL à demi-résolution, arrêté hors écran,
    onglet caché ou mouvement réduit (image fixe). Sans WebGL, le dégradé CSS du conteneur reste visible. */
-const RIDEAU_FS = `precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float O;
+const RIDEAU_FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T;uniform vec2 M;uniform float O;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){
  vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 q=vec2(uv.x*asp,uv.y);float bas=1.-uv.y;
- float sway=sin(T*.35+uv.y*2.2)*.035*bas*bas+n(vec2(uv.x*3.,T*.15))*.02*bas;float x=q.x+sway;
+ float sway=sin(T*.35+uv.y*2.2)*.035*bas*bas+sin(uv.x*2.3+T*.4)*.012*bas;float x=q.x+sway;
  float dens=mix(24.,38.,smoothstep(.1,1.,uv.y));
- float f=x*dens+1.2*sin(uv.y*1.7+x*2.1+T*.22)+2.2*n(vec2(x*4.,uv.y*.8+T*.06));
+ float f=x*dens+1.2*sin(uv.y*1.7+x*2.1+T*.22)+.9*sin(x*3.1+T*.11)+.6*sin(x*1.7-uv.y*1.3+T*.07);
  float pli=.5+.5*sin(f),pli2=.5+.5*sin(f*2.31+1.7);float sh=pow(pli,1.6)*.8+pli2*.2;
  vec3 nuit=vec3(.043,.027,.149),vio=vec3(.357,.235,.835),jau=vec3(.988,.871,.008);
  vec2 L=vec2(M.x*asp,M.y);float d=length(q-L);float lum=exp(-d*d*1.6)*1.45+.34;
@@ -470,7 +475,6 @@ function OnYVa() {
       <div className="mx-auto grid max-w-[1440px] gap-14 px-6 pb-24 pt-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:px-12 md:py-32">
         <div>
           <h2 id="oy-t" className="oy-h pb-[.08em] text-[clamp(64px,10.5vw,176px)] font-[800] italic leading-[.96] tracking-[-0.055em]">Alors, on y <span className="whitespace-nowrap"><span className="text-[rgb(var(--acc))]">va</span>{'\u00a0'}?</span></h2>
-          <p className="oy-p mt-7 max-w-[40ch] text-[18px] leading-[1.5] text-[rgb(var(--ink)/.78)]">Les trois prochaines dates, tous spectacles confondus. Chaque billet ouvre la vente officielle de sa date.</p>
         </div>
         <div className="relative">
           <ol className="relative mx-auto h-[330px] w-full max-w-[440px] list-none sm:h-[360px]" aria-label="Prochaines dates">
