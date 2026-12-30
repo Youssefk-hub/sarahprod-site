@@ -885,8 +885,8 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
         </section>
       )}
 
-      <Faq id={id} titre={s.titre} />
       <Galerie id={id} />
+      <Faq id={id} titre={s.titre} />
       <Autres id={id} go={go} />
 
       <section style={scene(id)} className="bg-[rgb(var(--bg))] text-[rgb(var(--ink))]">
