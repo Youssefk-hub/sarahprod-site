@@ -71,6 +71,11 @@ const memeVille = (v: string, q: string) => { const a = slugV(v), b = slugV(q); 
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', o)
 const longue = (iso: string) => fmt(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const vendeur = (u: string) => (u.includes('ticketmaster') ? 'Ticketmaster' : u.includes('leclerc') ? 'E.Leclerc Billetterie' : u.includes('francebillet') ? 'France Billet' : u.includes('billetreduc') ? 'BilletRéduc' : 'la billetterie officielle')
+/* dates vendues sur Billetweb : la boutique s'ouvre dans le site au lieu d'une nouvelle page */
+const BILLETWEB: Record<string, { event: string; ville: string; dates: string[]; px: number }> = {
+  'jungle-book': { event: 'livre-de-la-jungle', ville: 'Paris', px: 20, dates: ['2027-02-06', '2027-02-07', '2027-02-08', '2027-02-13', '2027-02-14', '2027-02-15', '2027-02-20', '2027-02-21'] },
+}
+const boutique = (id: string, d?: D) => { const b = BILLETWEB[id]; return b && d && d.ville === b.ville && b.dates.includes(d.iso.slice(0, 10)) ? `https://www.billetweb.fr/shop.php?event=${b.event}` : '' }
 const EN_TOURNEE = SHOWS.filter((s) => s.dates.length).sort((a, b) => a.dates[0].iso.localeCompare(b.dates[0].iso))
 const BIENTOT = SHOWS.filter((s) => !s.dates.length)
 const TOUTES = SHOWS.flatMap((s) => s.dates.map((d) => ({ ...d, id: s.id }))).sort((a, b) => a.iso.localeCompare(b.iso) || a.h.localeCompare(b.h))
@@ -89,6 +94,7 @@ const PX_DATE: Record<string, Px> = {
 }
 const PX_SHOW: Record<string, Px> = { flashdance: { n: 49, des: false }, sardou: { n: 39, des: true } }
 const prix = (id: string, d: D): Px | null => {
+  if (boutique(id, d)) return { n: BILLETWEB[id].px, des: false }
   if (id === 'jungle-book' && d.ville === 'Paris') return d.iso >= '2026-12-19' && d.iso <= '2027-01-02' ? { n: 14.75, des: true, note: 'au lieu de 29,50 €, -50 % sur BilletRéduc' } : null
   return d.px || PX_DATE[`${id}|${d.ville}`] || PX_SHOW[id] || null
 }
@@ -758,6 +764,10 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
   const [sel, setSel] = useState(debut)
   const d = s.dates[sel]
   const p = d ? prix(id, d) : null
+  const bw = boutique(id, d)
+  const [shop, setShop] = useState(false)
+  const lien = bw || d?.lien || ''
+  const ouvrir = (e: React.MouseEvent) => { if (!bw) return; e.preventDefault(); setShop(true) }
   const mois = useMemo(() => [...new Set(s.dates.map((x) => x.iso.slice(0, 7)))], [s])
   const [cal, setCal] = useState('')
   useEffect(() => { if (!d) return; const u = ics(s, d); setCal(u); return () => URL.revokeObjectURL(u) }, [s, d])
@@ -842,9 +852,9 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
                   <p className="cpt"><span className="text-[15px] text-[rgb(var(--ink)/.60)]">Lever de rideau</span><br /><span className="text-[56px] font-[650] leading-none tracking-[-0.05em]">{jours(d.iso) > 1 ? <>{jours(d.iso)}<span className="ml-1 text-[24px] tracking-[-0.02em]">jours</span></> : jMoins(d.iso)}</span><br /><span className="text-[14px] text-[rgb(var(--ink)/.60)]">avant {d.ville}</span></p>
                   {p ? <p><span className="text-[15px] text-[rgb(var(--ink)/.60)]">{p.des ? 'Places dès' : 'Place'}</span><br /><span className="text-[56px] font-[650] leading-none tracking-[-0.05em] text-[rgb(var(--acc))]"><span ref={pxEl}>{euros(p.n)}</span> €</span><br /><span className="text-[14px] text-[rgb(var(--ink)/.60)]">hors frais{p.note ? `, ${p.note}` : ''}</span></p>
                     : <p className="max-w-[24ch] text-[16px] text-[rgb(var(--ink)/.70)]">Le prix de cette date est affiché sur la billetterie.</p>}
-                  {d.lien ? <a href={d.lien} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className={BTN}>Acheter sur {vendeur(d.lien)}</a> : <p className="text-[16px]">La billetterie de cette date ouvre bientôt.</p>}
+                  {lien ? <a href={lien} onClick={ouvrir} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className={BTN}>{bw ? 'Réserver ma place' : `Acheter sur ${vendeur(lien)}`}</a> : <p className="text-[16px]">La billetterie de cette date ouvre bientôt.</p>}
                 </div>
-                {d.lien && !d.exact && <p className="mt-3 text-[14px] text-[rgb(var(--ink)/.55)]">Sur la billetterie, choisissez {d.ville}.</p>}
+                {d.lien && !bw && !d.exact && <p className="mt-3 text-[14px] text-[rgb(var(--ink)/.55)]">Sur la billetterie, choisissez {d.ville}.</p>}
                 <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
                   {d.lien && <Partage titre={s.titre} texte={decodeURIComponent(msg)} lien={d.lien} />}
                   <Plan q={`${d.salle ? d.salle + ', ' : ''}${d.ville}`} />
@@ -900,12 +910,13 @@ function Spectacle({ id, ville, go }: { id: string; ville?: string; go: (p: Page
         </div>
       </section>
 
-      {d && d.lien && (
+      {d && lien && (
         <div style={scene(id)} className="barre-achat fixed inset-x-0 bottom-0 z-40 flex items-center text-[rgb(var(--ink))] justify-between gap-4 border-t border-[rgb(var(--ink)/.15)] bg-[rgb(var(--bg))] px-5 py-3 md:hidden">
           <p className="min-w-0 text-[14px] leading-tight"><span className="block truncate font-semibold">{d.ville}, {courte(d.iso)} <span className="text-[rgb(var(--acc))]">{jMoins(d.iso)}</span></span><span className="text-[rgb(var(--ink)/.60)]">{p ? `${pxTxt(p)} hors frais` : 'prix sur la billetterie'}</span></p>
-          <a href={d.lien} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className="appui shrink-0 bg-[rgb(var(--ink))] px-5 py-3 text-[15px] font-semibold text-[rgb(var(--bg))]">Acheter</a>
+          <a href={lien} onClick={ouvrir} target="_blank" rel="noopener" data-ville={d.ville} data-s={id} className="appui shrink-0 bg-[rgb(var(--ink))] px-5 py-3 text-[15px] font-semibold text-[rgb(var(--bg))]">Acheter</a>
         </div>
       )}
+      {shop && d && bw && <Boutique url={bw} titre={`${NOM[id]} à ${d.ville}`} quand={`${longue(d.iso)}${d.h ? ', ' + d.h : ''}`} style={scene(id)} fermer={() => setShop(false)} />}
     </div>
   )
 }
@@ -1326,6 +1337,32 @@ export default function App() {
         {page.p === 'confidentialite' && <Legal titre="Confidentialité" blocs={CONFID} />}
       </main>
       <Pied go={go} />
+    </div>
+  )
+}
+
+/* boutique Billetweb dans le site : plein écran sur téléphone, panneau à droite sur ordinateur */
+function Boutique({ url, titre, quand, style, fermer }: { url: string; titre: string; quand: string; style: React.CSSProperties; fermer: () => void }) {
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const avant = document.activeElement as HTMLElement | null
+    btn.current?.focus()
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') fermer() }
+    document.addEventListener('keydown', k)
+    const o = document.body.style.overflow; document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = o; avant?.focus() }
+  }, [fermer])
+  return (
+    <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-modal="true" aria-label={`Billetterie ${titre}`}>
+      <div className="absolute inset-0 bg-black/70" onClick={fermer} />
+      <div style={style} className="relative flex h-full w-full flex-col bg-[rgb(var(--bg))] text-[rgb(var(--ink))] md:max-w-[560px] md:border-l md:border-[rgb(var(--ink)/.15)]">
+        <div className="flex items-start justify-between gap-4 border-b border-[rgb(var(--ink)/.15)] px-5 py-4">
+          <p className="min-w-0 leading-tight"><span className="block truncate text-[17px] font-semibold">{titre}</span><span className="text-[14px] text-[rgb(var(--ink)/.65)] first-letter:uppercase">{quand}</span></p>
+          <button ref={btn} onClick={fermer} className="appui min-h-[44px] shrink-0 border border-[rgb(var(--ink)/.35)] px-4 text-[15px] font-semibold hover:border-[rgb(var(--ink))]">Fermer</button>
+        </div>
+        <iframe src={url} title={`Billetterie ${titre}`} className="w-full flex-1 bg-white" />
+        <p className="px-5 py-2 text-[13px] text-[rgb(var(--ink)/.6)]">Paiement sécurisé par Billetweb. <a href={url} target="_blank" rel="noopener" className="underline underline-offset-4">Ouvrir dans un nouvel onglet</a></p>
+      </div>
     </div>
   )
 }

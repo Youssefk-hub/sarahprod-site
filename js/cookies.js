@@ -51,7 +51,7 @@
   }
 
   /* Clic sur « Acheter un billet » : mesuré dans GA4 (clic_billetterie) et Meta (InitiateCheckout), seulement après accord. */
-  var BILLETTERIES = /ticketmaster|leclercbilletterie|francebillet|fnacspectacles|utick|trium\.fr|seetickets|billetreduc/i;
+  var BILLETTERIES = /ticketmaster|leclercbilletterie|francebillet|fnacspectacles|utick|trium\.fr|seetickets|billetreduc|billetweb/i;
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"); if (!a || !BILLETTERIES.test(a.href)) return;
     var lieu = a.querySelector(".lieu");
